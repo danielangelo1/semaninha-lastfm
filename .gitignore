@@ -27,3 +27,5 @@ coverage
 
 # TypeScript build info files
 *.tsbuildinfo
+# Vercel CLI project link (created by `vercel dev` / `vercel link`)
+.vercel
