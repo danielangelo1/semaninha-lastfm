@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { WrappedData } from '../types/wrapped';
 import {
   DateRange,
+  getAvatarUrl,
   getScrobbleCount,
-  getUserInfo,
   getWeeklyAlbumChart,
   getWeeklyArtistChart,
   getWeeklyTrackChart,
@@ -23,17 +23,6 @@ interface UseWrappedDataReturn {
   fetchWrappedData: (username: string) => Promise<void>;
   clearData: () => void;
 }
-
-// Largest profile picture, or null when the user has none or the call fails
-const fetchAvatarUrl = async (username: string): Promise<string | null> => {
-  try {
-    const { user } = await getUserInfo(username);
-    const images = user.image ?? [];
-    return images[images.length - 1]?.['#text'] || null;
-  } catch {
-    return null;
-  }
-};
 
 // Calendar year so far: Jan 1st (viewer's local time) until now
 const getWrappedRange = (): DateRange => ({
@@ -52,7 +41,7 @@ const fetchWrappedData = async (username: string): Promise<WrappedData> => {
     withRetry(() => getWeeklyTrackChart(username, range, TOP_COUNT)),
     withRetry(() => getWeeklyAlbumChart(username, range, CHART_LIMIT)),
     withRetry(() => getScrobbleCount(username, range)),
-    fetchAvatarUrl(username),
+    getAvatarUrl(username),
   ]);
 
   const daysElapsed = Math.max(1, Math.ceil((range.to - range.from) / 86400));

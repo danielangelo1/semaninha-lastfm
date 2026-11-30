@@ -88,6 +88,7 @@ header h1 {
   }
 
   .header-nav {
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
     width: 100%;

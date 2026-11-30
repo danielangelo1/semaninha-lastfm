@@ -115,6 +115,55 @@
       "cta": "Gerar meu Wrapped"
     }
   },
+  "lab": {
+    "navLink": "Lab",
+    "eyebrow": "Semaninha Lab",
+    "title": "Experimentos",
+    "description": "Ferramentas novas que ainda estamos testando. Elas podem mudar, melhorar ou sair do ar.",
+    "new": "Novo",
+    "experimental": "Experimental",
+    "crumbAria": "Voltar para o Lab",
+    "experiments": {
+      "compatibility": {
+        "title": "Compatibilidade musical",
+        "description": "Compare seu Last.fm com o de um amigo: a porcentagem de compatibilidade e os artistas em comum numa imagem."
+      }
+    }
+  },
+  "compatibility": {
+    "eyebrow": "Compatibilidade musical",
+    "title": "Quanto vocês combinam?",
+    "description": "Compare seu Last.fm com o de um amigo e descubra a porcentagem de compatibilidade e os artistas que vocês dois ouvem.",
+    "userALabel": "Você",
+    "userAPlaceholder": "seu usuário",
+    "userBLabel": "Comparar com",
+    "userBPlaceholder": "usuário do amigo",
+    "period": "Período",
+    "generate": "Comparar",
+    "generating": "Comparando…",
+    "loading": "Calculando a compatibilidade…",
+    "success": "Compatibilidade calculada!",
+    "usernamesRequired": "Preencha os dois usuários do Last.fm",
+    "sameUser": "Escolha dois usuários diferentes",
+    "hint": "Compara os {{count}} artistas mais ouvidos de cada um no período.",
+    "altText": "Compatibilidade musical entre {{userA}} e {{userB}}: {{score}}%",
+    "download": "Baixar imagem",
+    "downloadAria": "Baixar imagem da compatibilidade",
+    "tiers": {
+      "super": "Compatibilidade altíssima",
+      "veryHigh": "Compatibilidade muito alta",
+      "high": "Compatibilidade alta",
+      "medium": "Compatibilidade média",
+      "low": "Compatibilidade baixa",
+      "veryLow": "Compatibilidade muito baixa"
+    },
+    "canvas": {
+      "title": "Compatibilidade musical",
+      "sharedArtists": "Artistas em comum",
+      "noShared": "Nenhum artista em comum… ainda",
+      "cta": "Faça o seu"
+    }
+  },
   "howToUse": {
     "navLink": "Como usar",
     "eyebrow": "Guia rápido",

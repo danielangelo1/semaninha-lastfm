@@ -1,0 +1,31 @@
+/* Back link and "Experimental" tag at the top of each experiment */
+.lab-crumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+}
+
+.lab-crumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #6b6b6b;
+  text-decoration: none;
+}
+
+.lab-crumb a:hover {
+  color: #c3000d;
+}
+
+.lab-crumb-tag {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid #e4e4e4;
+  border-radius: 999px;
+  color: #6b6b6b;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

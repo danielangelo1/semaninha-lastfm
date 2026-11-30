@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Semaninha (https://www.semaninha.net) gera colagens em grid dos álbuns/artistas mais ouvidos de um usuário do Last.fm e, no fim do ano, uma imagem "Wrapped" (1080x1920, formato story). SPA em React 18 + TypeScript + Vite, deploy na Vercel.
+Semaninha (<https://www.semaninha.net>) gera colagens em grid dos álbuns/artistas mais ouvidos de um usuário do Last.fm e, no fim do ano, uma imagem "Wrapped" (1080x1920, formato story). SPA em React 18 + TypeScript + Vite, deploy na Vercel.
 
 ## Comandos
 
@@ -40,6 +40,7 @@ Fluxo principal (grid): `pages/Home` → `components/UserInput` (react-hook-form
 ### Rotas, lazy loading e prerender
 
 Adicionar uma página exige mexer em **quatro** lugares, que precisam ficar sincronizados:
+
 1. `src/router/pages.ts` — `PAGES` (lazy com `preload`).
 2. `src/router/Router.tsx` — `<Route>` dentro de `AppRoutes`.
 3. `src/constants/seo.ts` — `PAGE_META` (título/descrição; entra no prerender e no sitemap).
@@ -51,9 +52,17 @@ O build roda um segundo bundle SSR (`src/entry-server.tsx`, `StaticRouter`, idio
 
 Rota `/wrapped` + link no `Header` ficam ativos no fim do ano e desativados no resto. Ao desativar, **comente** rota/link (e remova a entrada de `PAGE_META`), sem apagar o código. O ano vem de `WRAPPED_YEAR` (`new Date().getFullYear()`), nunca fixo. `useWrappedData` usa os métodos `user.getweekly*chart` (aceitam intervalo arbitrário, máx. 1000 itens) e `getScrobbleCount`, com `withRetry` porque o Last.fm devolve 500 intermitente em intervalos de um ano.
 
+### Lab (experimentos)
+
+Features novas e experimentais ficam em `/lab/<slug>`, com página em `src/pages/Lab/<Nome>/`. A listagem de `/lab` vem de `LAB_EXPERIMENTS` (`src/constants/lab.ts`), com título/descrição em `lab.experiments.<slug>` nos locales. O header só tem o link "Lab", não um por experimento. Cada página de experimento começa com `<LabCrumb />` (volta para `/lab` + tag "Experimental"). Além da entrada em `LAB_EXPERIMENTS`, a rota segue os 4 registros acima. Um experimento que se firmar pode sair do Lab para uma rota própria.
+
+As imagens compartilháveis escuras (Wrapped, Compatibilidade) usam as primitivas de `src/utils/storyCanvas.ts` (fontes, texto, fundo com glow, foto redonda) — reutilize em vez de copiar.
+
 ### Infra de runtime (`src/config/`)
 
 `sentry.config.ts` (só em produção), `chunkReload.ts` (recarrega uma vez em `vite:preloadError` após deploy), `webVitals.ts`, `queryClient.ts`, `polyfills.ts`.
+
+Analytics: Google Analytics (gtag em `index.html`) + Vercel Web Analytics (tag `/_vercel/insights/script.js` no `index.html`, same-origin; não adicionar o pacote `@vercel/analytics`, contaria em dobro). A CSP do `vercel.json` já quebrou o GA uma vez (jun–nov/2026, `connect-src` sem `*.google-analytics.com`) — ao mexer na CSP, confira no DevTools que os hits `g/collect` continuam saindo.
 
 ## i18n
 
