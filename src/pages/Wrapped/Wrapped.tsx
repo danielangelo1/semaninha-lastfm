@@ -1,6 +1,9 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 import "./Wrapped.css";
+import { getErrorKey } from "../../helpers/errors.helper";
+import { scrollToResult } from "../../utils/scroll";
 import { useWrappedData } from "../../hooks/useWrappedData";
 import { generateWrappedCanvas } from "../../utils/generateWrappedCanvas";
 import WrappedInput from "../../components/WrappedInput/WrappedInput";
@@ -12,11 +15,25 @@ const Wrapped = () => {
   const [username, setUsername] = useState("");
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const { wrappedData, loading, fetchWrappedData } = useWrappedData();
+  // Set by a new generation and consumed by the first image that loads, so
+  // redrawing the image on a language change doesn't toast or scroll again
+  const announcePending = useRef(false);
 
   const handleGenerateWrapped = useCallback(async () => {
     setImageUrl(null);
+    announcePending.current = true;
     await fetchWrappedData(username);
   }, [username, fetchWrappedData]);
+
+  const handleImageLoad = useCallback(
+    (container: HTMLDivElement | null) => {
+      if (!announcePending.current) return;
+      announcePending.current = false;
+      toast.success(t("wrapped.success"));
+      scrollToResult(container);
+    },
+    [t],
+  );
 
   useEffect(() => {
     if (wrappedData) {
@@ -42,6 +59,7 @@ const Wrapped = () => {
         })
         .catch((error) => {
           console.error("Error generating canvas:", error);
+          toast.error(t(`errors.${getErrorKey(error)}`));
         });
     }
   }, [wrappedData, t, i18n.language]);
@@ -80,6 +98,7 @@ const Wrapped = () => {
           imageUrl={imageUrl}
           username={username}
           onDownload={handleDownload}
+          onImageLoad={handleImageLoad}
         />
       )}
 

@@ -10,3 +10,8 @@
   left: 0;
   z-index: 999;
 }
+
+/* Room above the collage when the page scrolls to it */
+.canvas-result {
+  scroll-margin-top: 1rem;
+}

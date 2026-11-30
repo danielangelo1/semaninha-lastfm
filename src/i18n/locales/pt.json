@@ -107,6 +107,12 @@
       "cta": "Gerar meu Wrapped",
       "dismiss": "Agora não",
       "close": "Fechar aviso"
+    },
+    "banner": {
+      "eyebrow": "Novo · Wrapped {{year}}",
+      "title": "Seu ano em música numa imagem pro story",
+      "text": "Artista do ano, top músicas e álbuns e total de scrobbles, direto do seu Last.fm.",
+      "cta": "Gerar meu Wrapped"
     }
   },
   "howToUse": {
