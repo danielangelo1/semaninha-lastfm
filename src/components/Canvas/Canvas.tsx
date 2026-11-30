@@ -1,4 +1,5 @@
-import  { useEffect, useState, memo } from "react";
+import  { useEffect, useRef, useState, memo, SyntheticEvent } from "react";
+import { scrollToResult } from "../../utils/scroll";
 import { UserRequest } from "../../types/userRequest";
 import { Audio } from "react-loader-spinner";
 import "./canvas.css";
@@ -27,6 +28,18 @@ const ImageRenderer = ({
   const { t } = useTranslation();
   const { columns, rows } = parseGridSize(userInput.limit);
   const gridLabel = `${columns}x${rows}`;
+  // Scroll only for a new collage, not when a language change redraws it
+  const scrollPending = useRef(false);
+
+  useEffect(() => {
+    scrollPending.current = true;
+  }, [data, userInput]);
+
+  const handleImageLoad = (event: SyntheticEvent<HTMLImageElement>) => {
+    if (!scrollPending.current) return;
+    scrollPending.current = false;
+    scrollToResult(event.currentTarget);
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -77,10 +90,11 @@ const ImageRenderer = ({
             user: userInput.user,
             period: t(`periods.${userInput.period}`).toLocaleLowerCase(),
           })}
-          loading="lazy"
           decoding="async"
           role="img"
-          style={{ maxWidth: "100%" }} 
+          className="canvas-result"
+          onLoad={handleImageLoad}
+          style={{ maxWidth: "100%" }}
         />
       )}
     </>

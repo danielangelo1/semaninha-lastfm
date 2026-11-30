@@ -61,3 +61,8 @@
     animation: none;
   }
 }
+
+/* Room above the result when the page scrolls to it */
+.wrapped-result {
+  scroll-margin-top: 1rem;
+}

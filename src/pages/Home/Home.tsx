@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import UserInput from "../../components/UserInput/UserInput";
 import WrappedAnnouncement from "../../components/WrappedAnnouncement/WrappedAnnouncement";
+import WrappedBanner from "../../components/WrappedBanner/WrappedBanner";
 import "./Home.css";
 
 const GUIDES = [
@@ -16,6 +17,8 @@ const Home = () => {
   return (
     <main className="home">
       <p>{t("home.description")}</p>
+      {/* Seasonal: comment out together with the /wrapped route */}
+      <WrappedBanner />
       <UserInput />
 
       {/* Points first-time visitors to the guides */}

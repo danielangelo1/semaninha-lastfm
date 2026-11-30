@@ -83,9 +83,8 @@ export const useWrappedData = (): UseWrappedDataReturn => {
   const { t } = useTranslation();
   const mutation = useMutation({
     mutationFn: fetchWrappedData,
-    onSuccess: () => {
-      toast.success(t('wrapped.success'));
-    },
+    // No success toast here: the data is only half the work. The Wrapped page
+    // announces it once the image has been drawn and shown.
     onError: (err) => {
       toast.error(t(`errors.${getErrorKey(err)}`));
       console.error('Wrapped generation error:', err);

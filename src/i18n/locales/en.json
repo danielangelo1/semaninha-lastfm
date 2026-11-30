@@ -107,6 +107,12 @@
       "cta": "Make my Wrapped",
       "dismiss": "Not now",
       "close": "Dismiss notice"
+    },
+    "banner": {
+      "eyebrow": "New · Wrapped {{year}}",
+      "title": "Your year in music, ready for your story",
+      "text": "Artist of the year, top tracks and albums and total scrobbles, straight from your Last.fm.",
+      "cta": "Make my Wrapped"
     }
   },
   "howToUse": {
