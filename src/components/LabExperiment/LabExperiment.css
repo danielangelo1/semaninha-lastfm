@@ -1,4 +1,4 @@
-.compat {
+.exp {
   width: 100%;
   max-width: 640px;
   margin: 0 auto;
@@ -8,7 +8,7 @@
   gap: 2.5rem;
 }
 
-.compat-hero {
+.exp-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -16,7 +16,7 @@
   text-align: center;
 }
 
-.compat-eyebrow {
+.exp-eyebrow {
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -24,7 +24,7 @@
   color: #c3000d;
 }
 
-.compat-hero h1 {
+.exp-hero h1 {
   font-size: clamp(2.1rem, 6vw, 3.25rem);
   font-weight: 600;
   line-height: 1.05;
@@ -32,15 +32,15 @@
   color: #1a1a1a;
 }
 
-.compat-hero p {
+.exp-hero p {
   max-width: 440px;
   font-size: 1rem;
   line-height: 1.6;
   color: #6b6b6b;
 }
 
-/* Resets the global form styles from the home form */
-.compat-form {
+/* Shared layout for Lab experiment pages. Resets the global form styles from the home form. */
+.exp-form {
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
@@ -50,19 +50,19 @@
   gap: 1rem;
 }
 
-.compat-users {
+.exp-row {
   display: flex;
   align-items: flex-end;
   gap: 0.75rem;
 }
 
-.compat-versus {
+.exp-versus {
   padding-bottom: 0.7rem;
   font-size: 1.4rem;
   color: #b0b0b0;
 }
 
-.compat-field {
+.exp-field {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -70,7 +70,7 @@
   gap: 0.4rem;
 }
 
-.compat-field label {
+.exp-field label {
   padding-left: 0.25rem;
   font-size: 0.75rem;
   font-weight: 500;
@@ -79,8 +79,8 @@
   color: #6b6b6b;
 }
 
-.compat-form .compat-field input,
-.compat-form .compat-field select {
+.exp-form .exp-field input,
+.exp-form .exp-field select {
   width: 100%;
   padding: 0.75rem 1rem;
   border: 1px solid #e4e4e4;
@@ -92,28 +92,28 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.compat-form .compat-field select {
+.exp-form .exp-field select {
   padding-right: 2.5rem;
 }
 
-.compat-form .compat-field input:focus,
-.compat-form .compat-field select:focus {
+.exp-form .exp-field input:focus,
+.exp-form .exp-field select:focus {
   border-color: #c3000d;
   outline: none;
   box-shadow: 0 0 0 4px rgba(195, 0, 13, 0.08);
 }
 
-.compat-field input::placeholder {
+.exp-field input::placeholder {
   color: #b5b5b5;
 }
 
-.compat-actions {
+.exp-actions {
   display: flex;
   align-items: flex-end;
   gap: 0.75rem;
 }
 
-.compat-form .compat-generate {
+.exp-form .exp-generate {
   width: auto;
   display: inline-flex;
   align-items: center;
@@ -133,31 +133,31 @@
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
-.compat-form .compat-generate:hover:not(:disabled) {
+.exp-form .exp-generate:hover:not(:disabled) {
   background: #c3000d;
 }
 
-.compat-form .compat-generate:disabled {
+.exp-form .exp-generate:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-.compat-hint {
+.exp-hint {
   padding-left: 0.25rem;
   font-size: 0.8rem;
   color: #6b6b6b;
 }
 
-.compat-result {
+.exp-result {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
   scroll-margin-top: 1rem;
-  animation: compatReveal 0.5s ease both;
+  animation: expReveal 0.5s ease both;
 }
 
-@keyframes compatReveal {
+@keyframes expReveal {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -168,7 +168,7 @@
   }
 }
 
-.compat-figure {
+.exp-figure {
   width: 100%;
   max-width: 420px;
   padding: 6px;
@@ -178,14 +178,14 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -18px rgba(0, 0, 0, 0.25);
 }
 
-.compat-figure img {
+.exp-figure img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 13px;
 }
 
-.compat-download {
+.exp-download {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -201,13 +201,13 @@
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.compat-download:hover {
+.exp-download:hover {
   border-color: #c3000d;
   color: #c3000d;
 }
 
 /* Same footprint as the 4:5 image, so the page doesn't jump when it arrives */
-.compat-placeholder {
+.exp-placeholder {
   width: 100%;
   max-width: 420px;
   aspect-ratio: 4 / 5;
@@ -219,15 +219,15 @@
   border-radius: 18px;
   background: linear-gradient(110deg, #ececec 30%, #f6f6f6 50%, #ececec 70%);
   background-size: 250% 100%;
-  animation: compatShimmer 1.6s ease-in-out infinite;
+  animation: expShimmer 1.6s ease-in-out infinite;
 }
 
-.compat-placeholder span {
+.exp-placeholder span {
   font-size: 0.85rem;
   color: #6b6b6b;
 }
 
-@keyframes compatShimmer {
+@keyframes expShimmer {
   from {
     background-position: 100% 0;
   }
@@ -237,36 +237,96 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .compat-result,
-  .compat-placeholder {
+  .exp-result,
+  .exp-placeholder {
     animation: none;
   }
 }
 
 @media (max-width: 480px) {
-  .compat {
+  .exp {
     padding: 1.5rem 0.25rem 3rem;
     gap: 2rem;
   }
 
-  .compat-hero p {
+  .exp-hero p {
     font-size: 0.9rem;
   }
 
-  .compat-users {
+  .exp-row {
     flex-direction: column;
     align-items: stretch;
     gap: 0.5rem;
   }
 
-  .compat-versus {
+  .exp-versus {
     padding: 0;
     text-align: center;
     line-height: 1;
   }
 
-  .compat-actions {
+  .exp-actions {
     flex-direction: column;
     align-items: stretch;
   }
+}
+
+/* Repeatable username rows (group experiments) */
+.exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exp-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exp-list-item .exp-field {
+  flex: 1;
+}
+
+.exp-form .exp-remove,
+.exp-form .exp-add {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid #e4e4e4;
+  background: transparent;
+  color: #6b6b6b;
+  font-family: "Poppins", sans-serif;
+  text-transform: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.exp-form .exp-remove {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.exp-form .exp-add {
+  align-self: flex-start;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.exp-form .exp-remove:hover:not(:disabled),
+.exp-form .exp-add:hover:not(:disabled) {
+  border-color: #c3000d;
+  color: #c3000d;
+  background: transparent;
+}
+
+.exp-form .exp-remove:disabled,
+.exp-form .exp-add:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }

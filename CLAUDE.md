@@ -54,9 +54,15 @@ Rota `/wrapped` + link no `Header` ficam ativos no fim do ano e desativados no r
 
 ### Lab (experimentos)
 
-Features novas e experimentais ficam em `/lab/<slug>`, com página em `src/pages/Lab/<Nome>/`. A listagem de `/lab` vem de `LAB_EXPERIMENTS` (`src/constants/lab.ts`), com título/descrição em `lab.experiments.<slug>` nos locales. O header só tem o link "Lab", não um por experimento. Cada página de experimento começa com `<LabCrumb />` (volta para `/lab` + tag "Experimental"). Além da entrada em `LAB_EXPERIMENTS`, a rota segue os 4 registros acima. Um experimento que se firmar pode sair do Lab para uma rota própria.
+Features novas e experimentais ficam em `/lab/<slug>`, com página em `src/pages/Lab/<Nome>/`. A listagem de `/lab` vem de `LAB_EXPERIMENTS` (`src/constants/lab.ts`), com título/descrição em `lab.experiments.<slug>` nos locales. O header só tem o link "Lab". Um experimento que se firmar pode sair do Lab para uma rota própria.
 
-As imagens compartilháveis escuras (Wrapped, Compatibilidade) usam as primitivas de `src/utils/storyCanvas.ts` (fontes, texto, fundo com glow, foto redonda) — reutilize em vez de copiar.
+Peças compartilhadas — um experimento novo só escreve o formulário, a busca e o desenho:
+- `useLabExperiment` (`src/hooks/useLabExperiment.ts`): busca (mutation + toast de erro), desenha a imagem, e só anuncia sucesso/rola até ela quando a `<img>` carrega; redesenha ao trocar de idioma sem repetir toast. `useSavedUsername` pré-preenche com o usuário salvo pela home.
+- `LabHero` / `LabResult` / `LabPlaceholder` e `PeriodSelect` (`src/components/LabExperiment/`), com as classes `.exp-*` de `LabExperiment.css`.
+- Buscas em `src/services/LabService.ts`; cálculo puro (e testado) em `src/utils/compatibility.ts` e `src/utils/labData.ts`; tipos em `src/types/lab.ts`.
+- Imagens 4:5 (1080x1350, `LAB_CANVAS`) via `src/utils/labCanvas.ts` (moldura com "semaninha.net · Faça o seu", fotos redondas/quadradas com fallback de inicial), que se apoia em `src/utils/storyCanvas.ts` (também usado pelo Wrapped).
+
+Para adicionar um experimento: entrada em `LAB_EXPERIMENTS`, textos em `lab.experiments.<slug>` + namespace próprio nos dois locales, a página, e os 4 registros de rota acima.
 
 ### Infra de runtime (`src/config/`)
 

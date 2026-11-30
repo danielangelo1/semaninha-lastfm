@@ -1,34 +1,17 @@
-import { CompatibilityCanvasLabels, CompatibilityData } from '../types/compatibility';
-import { COMPATIBILITY_API_CONFIG, COMPATIBILITY_CANVAS_CONFIG } from '../constants/compatibility';
+import { CompatibilityCanvasLabels, CompatibilityData } from '../types/lab';
+import { COMPATIBILITY_CONFIG, LAB_CANVAS } from '../constants/lab';
 import { WRAPPED_COLORS } from '../constants/wrapped';
-import { getArtistImage } from '../services/SpotifyService';
+import { Ctx, drawEyebrow, drawRule, drawText, loadOptionalImage, setFont, truncateText } from './storyCanvas';
 import {
-  Ctx,
-  createStoryCanvas,
-  drawCircularImage,
-  drawEyebrow,
-  drawInitialCircle,
-  drawRule,
-  drawStoryBackground,
-  drawText,
-  ensureFonts,
-  loadOptionalImage,
-  setFont,
-  truncateText,
-} from './storyCanvas';
+  LAB_CONTENT_WIDTH,
+  createLabCanvas,
+  drawLabFrame,
+  drawRoundPhoto,
+  loadArtistImage,
+} from './labCanvas';
 
-const { WIDTH, HEIGHT } = COMPATIBILITY_CANVAS_CONFIG;
-const PAD = 96;
-const CONTENT_WIDTH = WIDTH - PAD * 2;
+const { WIDTH, PAD } = LAB_CANVAS;
 const CENTER = WIDTH / 2;
-
-const drawPhoto = (ctx: Ctx, img: HTMLImageElement | null, name: string, x: number, y: number, size: number) => {
-  if (img) {
-    drawCircularImage(ctx, img, x, y, size);
-  } else {
-    drawInitialCircle(ctx, name, x, y, size);
-  }
-};
 
 /** The two users side by side, with their names underneath */
 const drawUsers = (
@@ -41,7 +24,7 @@ const drawUsers = (
 
   users.forEach(({ username, image }, index) => {
     const cx = CENTER + (index === 0 ? -offset : offset);
-    drawPhoto(ctx, image, username, cx - size / 2, top, size);
+    drawRoundPhoto(ctx, image, username, cx - size / 2, top, size);
 
     setFont(ctx, 600, 32, -0.5);
     drawText(ctx, truncateText(ctx, `@${username}`, 300), cx, top + size + 64, WRAPPED_COLORS.TEXT_PRIMARY, 'center');
@@ -60,13 +43,14 @@ const drawSharedArtists = (
   top: number,
 ): void => {
   const size = 136;
-  const gap = (CONTENT_WIDTH - COMPATIBILITY_API_CONFIG.SHARED_COUNT * size) / (COMPATIBILITY_API_CONFIG.SHARED_COUNT - 1);
+  const slots = COMPATIBILITY_CONFIG.SHARED_COUNT;
+  const gap = (LAB_CONTENT_WIDTH - slots * size) / (slots - 1);
   const rowWidth = artists.length * size + (artists.length - 1) * gap;
   const left = (WIDTH - rowWidth) / 2;
 
   artists.forEach(({ name, image }, index) => {
     const x = left + index * (size + gap);
-    drawPhoto(ctx, image, name, x, top, size);
+    drawRoundPhoto(ctx, image, name, x, top, size);
 
     setFont(ctx, 500, 24);
     drawText(ctx, truncateText(ctx, name, size + 36), x + size / 2, top + size + 52, WRAPPED_COLORS.TEXT_PRIMARY, 'center');
@@ -80,22 +64,16 @@ export const generateCompatibilityCanvas = async (
   data: CompatibilityData,
   labels: CompatibilityCanvasLabels,
 ): Promise<HTMLCanvasElement> => {
-  const { canvas, ctx } = createStoryCanvas(WIDTH, HEIGHT);
-  const topShared = data.shared.slice(0, COMPATIBILITY_API_CONFIG.SHARED_COUNT);
+  const topShared = data.shared.slice(0, COMPATIBILITY_CONFIG.SHARED_COUNT);
 
-  const [, avatarA, avatarB, ...artistImages] = await Promise.all([
-    ensureFonts(),
+  const [{ canvas, ctx }, avatarA, avatarB, ...artistImages] = await Promise.all([
+    createLabCanvas(),
     loadOptionalImage(async () => data.userA.avatarUrl),
     loadOptionalImage(async () => data.userB.avatarUrl),
-    ...topShared.map(({ name }) => loadOptionalImage(async () => (await getArtistImage(name))?.url)),
+    ...topShared.map(({ name }) => loadArtistImage(name)),
   ]);
 
-  drawStoryBackground(ctx, WIDTH, HEIGHT);
-
-  // Top bar
-  drawEyebrow(ctx, labels.title, PAD, 132, WRAPPED_COLORS.TEXT_SECONDARY);
-  drawEyebrow(ctx, labels.period, WIDTH - PAD, 132, WRAPPED_COLORS.TEXT_SECONDARY, 'right');
-  drawRule(ctx, PAD, 172, CONTENT_WIDTH);
+  drawLabFrame(ctx, { title: labels.title, right: labels.period, cta: labels.cta });
 
   drawUsers(
     ctx,
@@ -113,7 +91,7 @@ export const generateCompatibilityCanvas = async (
   drawText(ctx, labels.tier, CENTER, 800, WRAPPED_COLORS.TEXT_PRIMARY, 'center');
 
   // Shared artists
-  drawRule(ctx, PAD, 868, CONTENT_WIDTH);
+  drawRule(ctx, PAD, 868, LAB_CONTENT_WIDTH);
   drawEyebrow(ctx, labels.sharedArtists, PAD, 932, WRAPPED_COLORS.ACCENT);
 
   if (topShared.length > 0) {
@@ -126,11 +104,6 @@ export const generateCompatibilityCanvas = async (
     setFont(ctx, 400, 32);
     drawText(ctx, labels.noShared, CENTER, 1090, WRAPPED_COLORS.TEXT_SECONDARY, 'center');
   }
-
-  // Footer: where to make your own
-  drawRule(ctx, PAD, 1236, CONTENT_WIDTH);
-  drawEyebrow(ctx, 'semaninha.net', PAD, 1290, WRAPPED_COLORS.TEXT_TERTIARY);
-  drawEyebrow(ctx, labels.cta, WIDTH - PAD, 1290, WRAPPED_COLORS.TEXT_TERTIARY, 'right');
 
   return canvas;
 };
