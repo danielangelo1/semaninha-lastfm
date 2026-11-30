@@ -7,6 +7,8 @@ import { PAGES } from "./pages";
 const Home = PAGES["/"];
 const Privacy = PAGES["/privacy"];
 const Wrapped = PAGES["/wrapped"];
+const Lab = PAGES["/lab"];
+const Compatibility = PAGES["/lab/compatibility"];
 const HowToUse = PAGES["/how-to-use"];
 const Support = PAGES["/support"];
 const About = PAGES["/about"];
@@ -22,6 +24,8 @@ export const AppRoutes = () => {
           <Route path="/" element={<Home />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/wrapped" element={<Wrapped />} />
+          <Route path="/lab" element={<Lab />} />
+          <Route path="/lab/compatibility" element={<Compatibility />} />
           <Route path="/how-to-use" element={<HowToUse />} />
           <Route path="/support" element={<Support />} />
           <Route path="/about" element={<About />} />

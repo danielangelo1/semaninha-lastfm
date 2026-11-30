@@ -30,6 +30,18 @@ export const PAGE_META: PageMeta[] = [
     description: `Sua retrospectiva musical de ${WRAPPED_YEAR} com os dados do Last.fm: scrobbles, artista do ano, músicas e álbuns mais ouvidos numa imagem para o story.`,
   },
   {
+    path: '/lab',
+    title: 'Semaninha Lab - Ferramentas experimentais para o Last.fm',
+    description:
+      'Novas ferramentas para o seu Last.fm que ainda estão em teste, como a compatibilidade musical entre dois usuários.',
+  },
+  {
+    path: '/lab/compatibility',
+    title: 'Compatibilidade musical no Last.fm - Semaninha',
+    description:
+      'Compare seu Last.fm com o de um amigo: porcentagem de compatibilidade e os artistas que vocês dois mais ouvem, numa imagem pronta para compartilhar.',
+  },
+  {
     path: '/what-is-a-scrobble',
     title: 'O que é um scrobble no Last.fm? - Semaninha',
     description:

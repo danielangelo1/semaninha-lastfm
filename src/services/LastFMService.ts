@@ -100,6 +100,28 @@ export const getUserInfo = (username: string): Promise<UserInfoApiResponse> =>
     userInfoApiResponseSchema,
   );
 
+/** A user's top artists for a period, with an explicit count (not a grid size) */
+export const getUserTopArtists = (
+  username: string,
+  period: string,
+  limit: number,
+): Promise<ArtistApiResponse> =>
+  requestLastFm(
+    ServicesHelper.buildLastFmUrl(ENDPOINTS.TOP_ARTISTS, username, period, limit),
+    artistApiResponseSchema,
+  );
+
+/** Largest profile picture, or null when the user has none or the call fails */
+export const getAvatarUrl = async (username: string): Promise<string | null> => {
+  try {
+    const { user } = await getUserInfo(username);
+    const images = user.image ?? [];
+    return images[images.length - 1]?.["#text"] || null;
+  } catch {
+    return null;
+  }
+};
+
 /** A time range in Unix seconds, as accepted by Last.fm's from/to params. */
 export interface DateRange {
   from: number;

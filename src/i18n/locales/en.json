@@ -115,6 +115,55 @@
       "cta": "Make my Wrapped"
     }
   },
+  "lab": {
+    "navLink": "Lab",
+    "eyebrow": "Semaninha Lab",
+    "title": "Experiments",
+    "description": "New tools we're still testing. They may change, get better or go away.",
+    "new": "New",
+    "experimental": "Experimental",
+    "crumbAria": "Back to the Lab",
+    "experiments": {
+      "compatibility": {
+        "title": "Music compatibility",
+        "description": "Compare your Last.fm with a friend's: your compatibility score and the artists you share, in one image."
+      }
+    }
+  },
+  "compatibility": {
+    "eyebrow": "Music compatibility",
+    "title": "How well do you match?",
+    "description": "Compare your Last.fm with a friend's and find out your compatibility score and the artists you both listen to.",
+    "userALabel": "You",
+    "userAPlaceholder": "your username",
+    "userBLabel": "Compare with",
+    "userBPlaceholder": "friend's username",
+    "period": "Period",
+    "generate": "Compare",
+    "generating": "Comparing…",
+    "loading": "Working out your compatibility…",
+    "success": "Compatibility ready!",
+    "usernamesRequired": "Fill in both Last.fm usernames",
+    "sameUser": "Pick two different users",
+    "hint": "Compares each user's top {{count}} artists in the period.",
+    "altText": "Music compatibility between {{userA}} and {{userB}}: {{score}}%",
+    "download": "Download image",
+    "downloadAria": "Download the compatibility image",
+    "tiers": {
+      "super": "Off-the-charts compatibility",
+      "veryHigh": "Very high compatibility",
+      "high": "High compatibility",
+      "medium": "Medium compatibility",
+      "low": "Low compatibility",
+      "veryLow": "Very low compatibility"
+    },
+    "canvas": {
+      "title": "Music compatibility",
+      "sharedArtists": "Artists in common",
+      "noShared": "No artists in common… yet",
+      "cta": "Make yours"
+    }
+  },
   "howToUse": {
     "navLink": "How to use",
     "eyebrow": "Quick guide",

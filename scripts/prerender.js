@@ -17,6 +17,8 @@ const PAGE_SOURCES = {
   "/": "src/pages/Home/Home.tsx",
   "/how-to-use": "src/pages/HowToUse/HowToUse.tsx",
   "/wrapped": "src/pages/Wrapped/Wrapped.tsx",
+  "/lab": "src/pages/Lab/Lab.tsx",
+  "/lab/compatibility": "src/pages/Lab/Compatibility/Compatibility.tsx",
   "/support": "src/pages/Support/Support.tsx",
   "/privacy": "src/pages/Privacy/Privacy.tsx",
   "/about": "src/pages/Articles/About.tsx",
