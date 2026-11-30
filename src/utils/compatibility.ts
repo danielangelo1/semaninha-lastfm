@@ -1,4 +1,4 @@
-import { COMPATIBILITY_TIERS, CompatibilityTier } from '../constants/compatibility';
+import { COMPATIBILITY_TIERS, CompatibilityTier } from '../constants/lab';
 
 export interface ArtistPlays {
   name: string;
@@ -82,4 +82,29 @@ export const computeCompatibility = (
       .sort((x, y) => y.relevance - x.relevance)
       .map(({ name, playsA, playsB }) => ({ name, playsA, playsB })),
   };
+};
+
+export interface GroupCompatibility {
+  /** Symmetric score matrix, indexed like the input; the diagonal is 100 */
+  matrix: number[][];
+  /** The two most compatible users (indexes into the input) */
+  bestPair: { a: number; b: number; score: number };
+}
+
+/** Compatibility between every pair in a group (2+ users) */
+export const computeGroupCompatibility = (artistsByUser: ArtistPlays[][]): GroupCompatibility => {
+  const size = artistsByUser.length;
+  const matrix = Array.from({ length: size }, () => Array<number>(size).fill(100));
+  let bestPair = { a: 0, b: 1, score: -1 };
+
+  for (let a = 0; a < size; a++) {
+    for (let b = a + 1; b < size; b++) {
+      const { score } = computeCompatibility(artistsByUser[a], artistsByUser[b]);
+      matrix[a][b] = score;
+      matrix[b][a] = score;
+      if (score > bestPair.score) bestPair = { a, b, score };
+    }
+  }
+
+  return { matrix, bestPair: { ...bestPair, score: Math.max(0, bestPair.score) } };
 };

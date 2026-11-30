@@ -42,6 +42,24 @@ export const PAGE_META: PageMeta[] = [
       'Compare seu Last.fm com o de um amigo: porcentagem de compatibilidade e os artistas que vocês dois mais ouvem, numa imagem pronta para compartilhar.',
   },
   {
+    path: '/lab/monthly',
+    title: 'Seu artista de cada mês no Last.fm - Semaninha',
+    description:
+      'Veja qual artista você mais ouviu em cada um dos últimos 12 meses, numa imagem pronta para compartilhar.',
+  },
+  {
+    path: '/lab/forgotten',
+    title: 'Artistas que você abandonou no Last.fm - Semaninha',
+    description:
+      'Descubra quais dos seus artistas mais ouvidos de todos os tempos você parou de escutar nos últimos meses.',
+  },
+  {
+    path: '/lab/group',
+    title: 'Compatibilidade musical em grupo no Last.fm - Semaninha',
+    description:
+      'Compare o Last.fm de 3 a 5 amigos e descubra quem combina com quem e qual é a dupla mais compatível.',
+  },
+  {
     path: '/what-is-a-scrobble',
     title: 'O que é um scrobble no Last.fm? - Semaninha',
     description:

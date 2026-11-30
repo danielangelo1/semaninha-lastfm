@@ -123,10 +123,29 @@
     "new": "New",
     "experimental": "Experimental",
     "crumbAria": "Back to the Lab",
+    "usernameLabel": "Last.fm username",
+    "usernamePlaceholder": "your username",
+    "period": "Period",
+    "generate": "Generate",
+    "generating": "Generating…",
+    "download": "Download image",
+    "canvasCta": "Make yours",
     "experiments": {
+      "monthly": {
+        "title": "Your artist of each month",
+        "description": "The artist you played most in each of the last 12 months, as a calendar."
+      },
+      "forgotten": {
+        "title": "Forgotten artists",
+        "description": "Your all-time favourites you've stopped listening to."
+      },
       "compatibility": {
         "title": "Music compatibility",
         "description": "Compare your Last.fm with a friend's: your compatibility score and the artists you share, in one image."
+      },
+      "group": {
+        "title": "Group compatibility",
+        "description": "Bring 3 to 5 friends and see who matches whom."
       }
     }
   },
@@ -135,7 +154,6 @@
     "title": "How well do you match?",
     "description": "Compare your Last.fm with a friend's and find out your compatibility score and the artists you both listen to.",
     "userALabel": "You",
-    "userAPlaceholder": "your username",
     "userBLabel": "Compare with",
     "userBPlaceholder": "friend's username",
     "period": "Period",
@@ -147,8 +165,6 @@
     "sameUser": "Pick two different users",
     "hint": "Compares each user's top {{count}} artists in the period.",
     "altText": "Music compatibility between {{userA}} and {{userB}}: {{score}}%",
-    "download": "Download image",
-    "downloadAria": "Download the compatibility image",
     "tiers": {
       "super": "Off-the-charts compatibility",
       "veryHigh": "Very high compatibility",
@@ -160,8 +176,64 @@
     "canvas": {
       "title": "Music compatibility",
       "sharedArtists": "Artists in common",
-      "noShared": "No artists in common… yet",
-      "cta": "Make yours"
+      "noShared": "No artists in common… yet"
+    }
+  },
+  "group": {
+    "eyebrow": "Group compatibility",
+    "title": "Who matches whom?",
+    "description": "Compare 3 to 5 friends' Last.fm and find out how compatible each pair is.",
+    "userLabel": "Person {{number}}",
+    "add": "Add person",
+    "remove": "Remove person {{number}}",
+    "notEnough": "Fill in at least {{count}} usernames",
+    "duplicate": "Some usernames are repeated",
+    "hint": "{{min}} to {{max}} people. Compares each one's top 200 artists in the period.",
+    "loading": "Comparing everyone…",
+    "success": "Group compatibility ready!",
+    "altText": "Music compatibility between {{users}}",
+    "canvas": {
+      "title": "Group compatibility",
+      "bestPair": "Most compatible pair"
+    }
+  },
+  "monthly": {
+    "eyebrow": "Artist of each month",
+    "title": "Your year, month by month",
+    "description": "The artist you played most in each of the last 12 months, in one image.",
+    "hint": "Uses your scrobbles from the last 12 months, including this one.",
+    "loading": "Putting your calendar together…",
+    "success": "Your calendar is ready!",
+    "altText": "Most played artist of each month for {{user}}",
+    "canvas": {
+      "title": "Your artist of each month",
+      "plays": "plays",
+      "empty": "No plays"
+    }
+  },
+  "forgotten": {
+    "eyebrow": "Forgotten artists",
+    "title": "Who did you leave behind?",
+    "description": "Your most played artists of all time that haven't played once in recent months.",
+    "periodLabel": "Not played in",
+    "periods": {
+      "3month": "3 months",
+      "6month": "6 months",
+      "12month": "1 year"
+    },
+    "since": {
+      "3month": "No plays in the last 3 months",
+      "6month": "No plays in the last 6 months",
+      "12month": "No plays in the last year"
+    },
+    "hint": "Looks through your top {{count}} artists of all time.",
+    "loading": "Looking for who you left behind…",
+    "success": "Found your forgotten artists!",
+    "altText": "Artists {{user}} stopped listening to",
+    "canvas": {
+      "title": "Forgotten artists",
+      "plays": "plays in total",
+      "none": "You still listen to all your favourites"
     }
   },
   "howToUse": {
