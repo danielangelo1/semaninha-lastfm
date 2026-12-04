@@ -17,10 +17,10 @@ const Header = () => {
           <Link to="/how-to-use" className="nav-link">
             {t("howToUse.navLink")}
           </Link>
-          <Link to="/lab" className="nav-link">
+          <Link to="/lab" className="nav-link nav-link-dot">
             {t("lab.navLink")}
           </Link>
-          <Link to="/wrapped" className="nav-link wrapped-link">
+          <Link to="/wrapped" className="nav-link nav-link-dot wrapped-link">
             Wrapped {WRAPPED_YEAR}
           </Link>
           <LanguageSwitcher />

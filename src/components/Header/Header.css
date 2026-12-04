@@ -52,14 +52,14 @@ header h1 {
   color: #c3000d;
 }
 
-.wrapped-link {
+.nav-link-dot {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-/* Small "live" dot marking the seasonal feature */
-.wrapped-link::before {
+/* Small red dot marking something new or seasonal */
+.nav-link-dot::before {
   content: "";
   width: 6px;
   height: 6px;
