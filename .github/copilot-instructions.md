@@ -2,7 +2,7 @@
 
 Semaninha gera colagens/imagens (grid e "Wrapped") a partir dos dados de escuta do
 usuário no Last.fm. Stack: React 18 + TypeScript + Vite, react-hook-form, React
-Router v6, i18next (pt/en), Zod (validação de env), Sentry, Vitest 4 + Testing
+Router v6, i18next (pt/en/es), Zod (validação de env), Sentry, Vitest 4 + Testing
 Library + MSW, ESLint 9 (flat config) + Prettier. Configs de build/lint/test ficam
 em `config/`, não na raiz. Deploy é na Vercel, com funções serverless em `api/`
 (proxy do Last.fm e emissão de token do Spotify).

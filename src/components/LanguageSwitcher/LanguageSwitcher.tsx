@@ -1,25 +1,23 @@
 import { useTranslation } from "react-i18next";
+import { LANGUAGES } from "../../i18n";
 import "./LanguageSwitcher.css";
 
 const LanguageSwitcher = () => {
-  const { i18n } = useTranslation();
-
-  const toggleLanguage = () => {
-    const newLang = i18n.language?.startsWith("pt") ? "en" : "pt";
-    i18n.changeLanguage(newLang);
-  };
-
-  const currentLang = i18n.language?.startsWith("pt") ? "PT" : "EN";
+  const { t, i18n } = useTranslation();
 
   return (
-    <button
+    <select
       className="language-switcher"
-      onClick={toggleLanguage}
-      aria-label={`Switch to ${currentLang === "PT" ? "English" : "Português"}`}
-      title={currentLang === "PT" ? "Switch to English" : "Mudar para Português"}
+      value={i18n.resolvedLanguage}
+      onChange={(event) => i18n.changeLanguage(event.target.value)}
+      aria-label={t("language.label")}
     >
-      {currentLang === "PT" ? "EN" : "PT"}
-    </button>
+      {LANGUAGES.map(({ code, name }) => (
+        <option key={code} value={code} aria-label={name}>
+          {code.toUpperCase()}
+        </option>
+      ))}
+    </select>
   );
 };
 
