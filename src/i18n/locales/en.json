@@ -1,6 +1,8 @@
 {
   "language": {
-    "label": "Language"
+    "label": "Language",
+    "suggestion": "View this page in English",
+    "dismiss": "Dismiss language suggestion"
   },
   "home": {
     "description": "Show the world you have the best music taste! Use semaninha to generate collages of your most listened albums on Last.fm",

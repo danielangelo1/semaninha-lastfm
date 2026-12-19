@@ -1,6 +1,8 @@
 {
   "language": {
-    "label": "Idioma"
+    "label": "Idioma",
+    "suggestion": "Ver esta página em português",
+    "dismiss": "Fechar sugestão de idioma"
   },
   "home": {
     "description": "Mostre que você tem o melhor gosto músical do mundo! Use o semaninha para gerar colagens com os seus albuns mais ouvidos do Last.fm",

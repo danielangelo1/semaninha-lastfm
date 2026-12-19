@@ -1,6 +1,8 @@
 {
   "language": {
-    "label": "Idioma"
+    "label": "Idioma",
+    "suggestion": "Ver esta página en español",
+    "dismiss": "Cerrar sugerencia de idioma"
   },
   "home": {
     "description": "¡Demuestra que tienes el mejor gusto musical del mundo! Usa semaninha para generar collages con tus álbumes más escuchados de Last.fm",

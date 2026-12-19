@@ -1,31 +1,38 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 import i18n from "../../../i18n";
+import { getSavedLanguage } from "../../../i18n/preference";
 import LanguageSwitcher from "../LanguageSwitcher";
 
 describe("LanguageSwitcher", () => {
   beforeEach(async () => {
-    await i18n.changeLanguage("pt");
+    localStorage.clear();
+    await i18n.changeLanguage("en");
   });
 
-  it("switches to the chosen language and updates <html lang>", async () => {
-    render(<LanguageSwitcher />);
-    expect(document.documentElement.lang).toBe("pt-BR");
+  it("links to the same page in every language and marks the current one", () => {
+    render(
+      <MemoryRouter basename="/en" initialEntries={["/en/about"]}>
+        <LanguageSwitcher />
+      </MemoryRouter>,
+    );
 
-    fireEvent.change(screen.getByRole("combobox", { name: "Idioma" }), { target: { value: "es" } });
-
-    await waitFor(() => expect(screen.getByRole("combobox")).toHaveValue("es"));
-    expect(document.documentElement.lang).toBe("es");
-    expect(i18n.t("form.generate")).toBe("Generar");
+    expect(screen.getByRole("link", { name: "Português" })).toHaveAttribute("href", "/about");
+    expect(screen.getByRole("link", { name: "Español" })).toHaveAttribute("href", "/es/about");
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "true");
   });
 
-  it.each([
-    ["es-AR", "es"],
-    ["en-US", "en"],
-    ["fr-FR", "pt"],
-  ])("shows the language actually in use for %s", async (detected, shown) => {
-    await i18n.changeLanguage(detected);
-    render(<LanguageSwitcher />);
-    expect(screen.getByRole("combobox")).toHaveValue(shown);
+  it("remembers the choice", () => {
+    render(
+      <MemoryRouter>
+        <LanguageSwitcher />
+      </MemoryRouter>,
+    );
+    const link = screen.getByRole("link", { name: "Español" });
+    // jsdom can't navigate
+    link.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(link);
+    expect(getSavedLanguage()).toBe("es");
   });
 });
