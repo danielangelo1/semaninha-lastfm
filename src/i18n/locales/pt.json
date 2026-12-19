@@ -1,4 +1,7 @@
 {
+  "language": {
+    "label": "Idioma"
+  },
   "home": {
     "description": "Mostre que você tem o melhor gosto músical do mundo! Use o semaninha para gerar colagens com os seus albuns mais ouvidos do Last.fm",
     "guidesTitle": "Primeira vez por aqui?",
@@ -392,7 +395,7 @@
             "Colagens dos seus álbuns ou artistas mais ouvidos, em grids de 2x2 a 10x10 e no formato 2x6.",
             "Períodos que vão dos últimos 7 dias até todo o seu histórico.",
             "O Wrapped, uma retrospectiva do ano com seus números, o artista do ano e suas músicas e álbuns favoritos.",
-            "Tudo em português e inglês, sem cadastro."
+            "Tudo em português, inglês e espanhol, sem cadastro."
           ]
         },
         {

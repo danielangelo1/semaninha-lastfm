@@ -1,4 +1,7 @@
 {
+  "language": {
+    "label": "Language"
+  },
   "home": {
     "description": "Show the world you have the best music taste! Use semaninha to generate collages of your most listened albums on Last.fm",
     "guidesTitle": "First time here?",
@@ -392,7 +395,7 @@
             "Collages of your most played albums or artists, in grids from 2x2 to 10x10 and in a 2x6 layout.",
             "Periods from the last 7 days to your whole history.",
             "Wrapped, a year-in-review with your numbers, artist of the year and favorite tracks and albums.",
-            "All in Portuguese and English, with no sign-up."
+            "All in Portuguese, English and Spanish, with no sign-up."
           ]
         },
         {

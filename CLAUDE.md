@@ -33,7 +33,7 @@ Fluxo principal (grid): `pages/Home` → `components/UserInput` (react-hook-form
 - **`src/services/`** — só I/O de rede. `api.ts` define as instâncias axios (`api` = proxy Last.fm, `spotifyApi`, `musicBrainzApi`). `LastFMService.ts` passa toda resposta por `requestLastFm`, que valida com os schemas Zod de `src/schemas/lastfmResponse.schema.ts` e converte erros em `AppError`. Estado mutável de módulo (cache de token) fica isolado em arquivo próprio, como `spotifyAuth.ts`.
 - **`src/utils/`** — lógica pura e desenho em Canvas (`canvasUtils.ts` tem `loadImage` com cache e `crossOrigin`, `processImages`; reutilize em vez de duplicar). Imagens de artista vêm do Spotify (`createSpotifyImage`), já que o Last.fm não fornece mais fotos de artista.
 - **`src/helpers/`** — helpers de domínio: `ServicesHelper`/`SpotifyHelper` seguem o padrão de classe com métodos `static`; `errors.helper.ts` (`AppError`, `ErrorKey`, `lastFmErrorKey`), `grid.helper.ts` (tamanho de grid é string: `"5"` = 5x5 ou `"2x6"` = colunas x linhas), `retry.helper.ts` (`withRetry` para 5xx).
-- **Erros** — lance `AppError(key)`; a UI traduz com `t(\`errors.${getErrorKey(error)}\`)` e mostra via `react-toastify`. Novas chaves de erro precisam entrar em `ErrorKey` e nos dois locales.
+- **Erros** — lance `AppError(key)`; a UI traduz com `t(\`errors.${getErrorKey(error)}\`)` e mostra via `react-toastify`. Novas chaves de erro precisam entrar em `ErrorKey` e nos três locales.
 - **Constantes** — `src/constants/index.ts` (canvas, grid, períodos, defaults, storage keys), `wrapped.ts`, `seo.ts`.
 - **Alias** — `@` → `src/` (existe, mas o código usa majoritariamente imports relativos).
 
@@ -62,7 +62,7 @@ Peças compartilhadas — um experimento novo só escreve o formulário, a busca
 - Buscas em `src/services/LabService.ts`; cálculo puro (e testado) em `src/utils/compatibility.ts` e `src/utils/labData.ts`; tipos em `src/types/lab.ts`.
 - Imagens 4:5 (1080x1350, `LAB_CANVAS`) via `src/utils/labCanvas.ts` (moldura com "semaninha.net · Faça o seu", fotos redondas/quadradas com fallback de inicial), que se apoia em `src/utils/storyCanvas.ts` (também usado pelo Wrapped).
 
-Para adicionar um experimento: entrada em `LAB_EXPERIMENTS`, textos em `lab.experiments.<slug>` + namespace próprio nos dois locales, a página, e os 4 registros de rota acima.
+Para adicionar um experimento: entrada em `LAB_EXPERIMENTS`, textos em `lab.experiments.<slug>` + namespace próprio nos três locales, a página, e os 4 registros de rota acima.
 
 ### Infra de runtime (`src/config/`)
 
@@ -72,7 +72,7 @@ Analytics: Google Analytics (gtag em `index.html`) + Vercel Web Analytics (tag `
 
 ## i18n
 
-i18next com `pt` (padrão/fallback) e `en` em `src/i18n/locales/*.json`. Todo texto visível ao usuário passa por `t()` e precisa existir nos **dois** arquivos. (Os `label`s em `TIME_PERIODS`/`CONTENT_TYPES` são legado; a UI traduz.)
+i18next com `pt` (padrão/fallback), `en` e `es` em `src/i18n/locales/*.json`. Todo texto visível ao usuário passa por `t()` e precisa existir nos **três** arquivos (`src/i18n/__tests__/locales.test.ts` falha se faltar chave ou interpolação). Um idioma novo entra em `LANGUAGES` e `resources`, em `src/i18n/index.ts`; o seletor do header vem dessa lista. (Os `label`s em `TIME_PERIODS`/`CONTENT_TYPES` são legado; a UI traduz.)
 
 ## Testes
 
