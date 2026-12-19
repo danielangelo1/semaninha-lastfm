@@ -12,6 +12,8 @@ import { initChunkReload } from "./config/chunkReload";
 import { initWebVitals } from "./config/webVitals";
 import { queryClient } from "./config/queryClient";
 import { preloadPage } from "./router/pages";
+import { stripLanguage } from "./i18n/languages";
+import { getPreferredUrl } from "./i18n/preference";
 
 initChunkReload();
 initSentry();
@@ -28,6 +30,12 @@ const renderApp = () =>
     </StrictMode>,
   );
 
-// The prerendered page stays on screen until its chunk is ready, so React
-// replaces it with the same page instead of flashing the loading fallback
-preloadPage(window.location.pathname).then(renderApp, renderApp);
+const preferredUrl = getPreferredUrl(window.location);
+
+if (preferredUrl) {
+  window.location.replace(preferredUrl);
+} else {
+  // The prerendered page stays on screen until its chunk is ready, so React
+  // replaces it with the same page instead of flashing the loading fallback
+  preloadPage(stripLanguage(window.location.pathname)).then(renderApp, renderApp);
+}

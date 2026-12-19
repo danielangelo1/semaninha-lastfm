@@ -43,10 +43,10 @@ Adicionar uma página exige mexer em **quatro** lugares, que precisam ficar sinc
 
 1. `src/router/pages.ts` — `PAGES` (lazy com `preload`).
 2. `src/router/Router.tsx` — `<Route>` dentro de `AppRoutes`.
-3. `src/constants/seo.ts` — `PAGE_META` (título/descrição; entra no prerender e no sitemap).
+3. `src/constants/seo.ts` — `PAGE_META` (título/descrição em cada idioma; entra no prerender e no sitemap).
 4. `scripts/prerender.js` — `PAGE_SOURCES` (caminho do arquivo fonte, para achar os chunks no manifest).
 
-O build roda um segundo bundle SSR (`src/entry-server.tsx`, `StaticRouter`, idioma `pt`) e `scripts/prerender.js` gera um HTML por rota com metatags, CSS/modulepreload do chunk e `sitemap.xml`. O prerender falha o build se uma tag esperada sumir do `index.html` — mexer nas meta tags do template exige ajustar o script. `main.tsx` faz `preloadPage(pathname)` antes do `createRoot` para não piscar o fallback do Suspense sobre o HTML prerenderizado. `vercel.json` usa `cleanUrls` e reescreve tudo (exceto `assets/`) para `/`; também define a CSP — novos domínios de imagem/API precisam ser liberados lá.
+O build roda um segundo bundle SSR (`src/entry-server.tsx`, `StaticRouter`) e `scripts/prerender.js` gera um HTML por rota e idioma com metatags, `hreflang`, CSS/modulepreload do chunk e `sitemap.xml`. O prerender falha o build se uma tag esperada sumir do `index.html` — mexer nas meta tags do template exige ajustar o script. `main.tsx` faz `preloadPage(pathname)` antes do `createRoot` para não piscar o fallback do Suspense sobre o HTML prerenderizado. `vercel.json` usa `cleanUrls` e reescreve tudo (exceto `assets/`) para `/`; também define a CSP — novos domínios de imagem/API precisam ser liberados lá.
 
 ### Wrapped (sazonal)
 
@@ -72,7 +72,9 @@ Analytics: Google Analytics (gtag em `index.html`) + Vercel Web Analytics (tag `
 
 ## i18n
 
-i18next com `pt` (padrão/fallback), `en` e `es` em `src/i18n/locales/*.json`. Todo texto visível ao usuário passa por `t()` e precisa existir nos **três** arquivos (`src/i18n/__tests__/locales.test.ts` falha se faltar chave ou interpolação). Um idioma novo entra em `LANGUAGES` e `resources`, em `src/i18n/index.ts`; o seletor do header vem dessa lista. (Os `label`s em `TIME_PERIODS`/`CONTENT_TYPES` são legado; a UI traduz.)
+i18next com `pt` (padrão/fallback), `en` e `es` em `src/i18n/locales/*.json`. Todo texto visível ao usuário passa por `t()` e precisa existir nos **três** arquivos (`src/i18n/__tests__/locales.test.ts` falha se faltar chave ou interpolação). Um idioma novo entra em `LANGUAGES` (`src/i18n/languages.ts`), em `resources` (`src/i18n/index.ts`) e em `PAGE_META`. (Os `label`s em `TIME_PERIODS`/`CONTENT_TYPES` são legado; a UI traduz.)
+
+**A URL define o idioma:** `pt` na raiz (`/about`), os outros com prefixo (`/en/about`, `/es/about`). O prefixo é o `basename` do router, então `<Link to="/about">`, `useLocation` e as rotas nunca o incluem; trocar de idioma é um `<a>` comum, com recarga. Não troque nem redirecione pelo idioma do navegador: o Googlebot navega em inglês e deixaria de ver as páginas em português. O idioma do navegador só gera a sugestão no topo (`LanguageSuggestion`); só uma escolha explícita, salva em `semaninha-language`, redireciona (`src/i18n/preference.ts`).
 
 ## Testes
 

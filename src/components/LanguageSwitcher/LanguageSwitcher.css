@@ -1,25 +1,24 @@
-/* Sets everything the form's global select styles would otherwise change here */
 .language-switcher {
-  appearance: none;
-  width: auto;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23c3000d' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    no-repeat right 8px center / 10px 7px transparent;
-  border: 1.5px solid #c3000d;
+  display: flex;
+  gap: 2px;
+}
+
+.language-switcher a {
+  padding: 4px 6px;
+  border-radius: 4px;
   color: #c3000d;
   font-family: "Poppins", sans-serif;
   font-weight: 600;
   font-size: 0.8rem;
-  padding: 4px 26px 4px 10px;
-  border-radius: 4px;
-  cursor: pointer;
+  text-decoration: none;
   transition: background-color 0.2s;
 }
 
-.language-switcher:hover {
+.language-switcher a:hover {
   background-color: rgba(195, 0, 13, 0.08);
 }
 
-.language-switcher:focus-visible {
-  outline: 2px solid #c3000d;
-  outline-offset: 2px;
+.language-switcher a[aria-current] {
+  background-color: #c3000d;
+  color: white;
 }

@@ -1,0 +1,25 @@
+.language-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  background-color: rgba(195, 0, 13, 0.08);
+  font-size: 0.9rem;
+}
+
+.language-suggestion a {
+  padding: 0.25rem;
+  color: #c3000d;
+  font-weight: 500;
+}
+
+.language-suggestion button {
+  display: inline-flex;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  color: #1a1a1a;
+  cursor: pointer;
+}

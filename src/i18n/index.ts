@@ -1,42 +1,30 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
+import { DEFAULT_LANGUAGE, LANGUAGES, getLanguageFromPath } from "./languages";
 import pt from "./locales/pt.json";
 import en from "./locales/en.json";
 import es from "./locales/es.json";
 
-// Names are written in their own language, so anyone can recognize theirs
-export const LANGUAGES = [
-  { code: "pt", name: "Português", htmlLang: "pt-BR" },
-  { code: "en", name: "English", htmlLang: "en" },
-  { code: "es", name: "Español", htmlLang: "es" },
-] as const;
-
-// Keeps <html lang> right for screen readers and the browser's translate prompt.
-// There is no document during the prerender, where the template already says pt-BR.
-i18n.on("languageChanged", () => {
+// The prerender already writes <html lang>; this covers dev and unknown URLs,
+// which are served with the Portuguese home's HTML
+i18n.on("languageChanged", (current) => {
   if (typeof document === "undefined") return;
-  const language = LANGUAGES.find(({ code }) => code === i18n.resolvedLanguage);
+  const language = LANGUAGES.find(({ code }) => code === current);
   if (language) document.documentElement.lang = language.htmlLang;
 });
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources: {
-      pt: { translation: pt },
-      en: { translation: en },
-      es: { translation: es },
-    },
-    fallbackLng: "pt",
-    interpolation: {
-      escapeValue: false,
-    },
-    detection: {
-      order: ["localStorage", "navigator", "htmlTag"],
-      caches: ["localStorage"],
-    },
-  });
+i18n.use(initReactI18next).init({
+  resources: {
+    pt: { translation: pt },
+    en: { translation: en },
+    es: { translation: es },
+  },
+  // No window during the prerender, which sets the language of each page itself
+  lng: typeof window === "undefined" ? DEFAULT_LANGUAGE : getLanguageFromPath(window.location.pathname),
+  fallbackLng: DEFAULT_LANGUAGE,
+  interpolation: {
+    escapeValue: false,
+  },
+});
 
 export default i18n;

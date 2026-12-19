@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import LayoutDefault from "../layouts/LayoutDefault";
 import LoadingSpinner from "../components/LoadingSpinner/LoadingSpinner";
+import { getBasename, getLanguageFromPath } from "../i18n/languages";
 import { PAGES } from "./pages";
 
 const Home = PAGES["/"];
@@ -46,7 +47,7 @@ export const AppRoutes = () => {
 
 const Router = () => {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={getBasename(getLanguageFromPath(window.location.pathname))}>
       <AppRoutes />
     </BrowserRouter>
   );
