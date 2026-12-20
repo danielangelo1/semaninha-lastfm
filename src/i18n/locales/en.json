@@ -1,4 +1,9 @@
 {
+  "language": {
+    "label": "Language",
+    "suggestion": "View this page in English",
+    "dismiss": "Dismiss language suggestion"
+  },
   "home": {
     "description": "Show the world you have the best music taste! Use semaninha to generate collages of your most listened albums on Last.fm",
     "guidesTitle": "First time here?",
@@ -107,6 +112,133 @@
       "cta": "Make my Wrapped",
       "dismiss": "Not now",
       "close": "Dismiss notice"
+    },
+    "banner": {
+      "eyebrow": "New · Wrapped {{year}}",
+      "title": "Your year in music, ready for your story",
+      "text": "Artist of the year, top tracks and albums and total scrobbles, straight from your Last.fm.",
+      "cta": "Make my Wrapped"
+    }
+  },
+  "lab": {
+    "navLink": "Lab",
+    "eyebrow": "Semaninha Lab",
+    "title": "Experiments",
+    "description": "New tools we're still testing. They may change, get better or go away.",
+    "new": "New",
+    "experimental": "Experimental",
+    "crumbAria": "Back to the Lab",
+    "usernameLabel": "Last.fm username",
+    "usernamePlaceholder": "your username",
+    "period": "Period",
+    "generate": "Generate",
+    "generating": "Generating…",
+    "download": "Download image",
+    "canvasCta": "Make yours",
+    "experiments": {
+      "monthly": {
+        "title": "Your artist of each month",
+        "description": "The artist you played most in each of the last 12 months, as a calendar."
+      },
+      "forgotten": {
+        "title": "Forgotten artists",
+        "description": "Your all-time favourites you've stopped listening to."
+      },
+      "compatibility": {
+        "title": "Music compatibility",
+        "description": "Compare your Last.fm with a friend's: your compatibility score and the artists you share, in one image."
+      },
+      "group": {
+        "title": "Group compatibility",
+        "description": "Bring 3 to 5 friends and see who matches whom."
+      }
+    }
+  },
+  "compatibility": {
+    "eyebrow": "Music compatibility",
+    "title": "How well do you match?",
+    "description": "Compare your Last.fm with a friend's and find out your compatibility score and the artists you both listen to.",
+    "userALabel": "You",
+    "userBLabel": "Compare with",
+    "userBPlaceholder": "friend's username",
+    "period": "Period",
+    "generate": "Compare",
+    "generating": "Comparing…",
+    "loading": "Working out your compatibility…",
+    "success": "Compatibility ready!",
+    "usernamesRequired": "Fill in both Last.fm usernames",
+    "sameUser": "Pick two different users",
+    "hint": "Compares each user's top {{count}} artists in the period.",
+    "altText": "Music compatibility between {{userA}} and {{userB}}: {{score}}%",
+    "tiers": {
+      "super": "Off-the-charts compatibility",
+      "veryHigh": "Very high compatibility",
+      "high": "High compatibility",
+      "medium": "Medium compatibility",
+      "low": "Low compatibility",
+      "veryLow": "Very low compatibility"
+    },
+    "canvas": {
+      "title": "Music compatibility",
+      "sharedArtists": "Artists in common",
+      "noShared": "No artists in common… yet"
+    }
+  },
+  "group": {
+    "eyebrow": "Group compatibility",
+    "title": "Who matches whom?",
+    "description": "Compare 3 to 5 friends' Last.fm and find out how compatible each pair is.",
+    "userLabel": "Person {{number}}",
+    "add": "Add person",
+    "remove": "Remove person {{number}}",
+    "notEnough": "Fill in at least {{count}} usernames",
+    "duplicate": "Some usernames are repeated",
+    "hint": "{{min}} to {{max}} people. Compares each one's top 200 artists in the period.",
+    "loading": "Comparing everyone…",
+    "success": "Group compatibility ready!",
+    "altText": "Music compatibility between {{users}}",
+    "canvas": {
+      "title": "Group compatibility",
+      "bestPair": "Most compatible pair"
+    }
+  },
+  "monthly": {
+    "eyebrow": "Artist of each month",
+    "title": "Your year, month by month",
+    "description": "The artist you played most in each of the last 12 months, in one image.",
+    "hint": "Uses your scrobbles from the last 12 months, including this one.",
+    "loading": "Putting your calendar together…",
+    "success": "Your calendar is ready!",
+    "altText": "Most played artist of each month for {{user}}",
+    "canvas": {
+      "title": "Your artist of each month",
+      "plays": "plays",
+      "empty": "No plays"
+    }
+  },
+  "forgotten": {
+    "eyebrow": "Forgotten artists",
+    "title": "Who did you leave behind?",
+    "description": "Your most played artists of all time that haven't played once in recent months.",
+    "periodLabel": "Not played in",
+    "periods": {
+      "3month": "3 months",
+      "6month": "6 months",
+      "12month": "1 year"
+    },
+    "since": {
+      "3month": "No plays in the last 3 months",
+      "6month": "No plays in the last 6 months",
+      "12month": "No plays in the last year"
+    },
+    "hint": "Looks through your top {{count}} artists of all time.",
+    "loading": "Looking for who you left behind…",
+    "success": "Found your forgotten artists!",
+    "altText": "Artists {{user}} stopped listening to",
+    "canvas": {
+      "title": "Forgotten artists",
+      "plays": "plays in total",
+      "none": "You still listen to all your favourites"
     }
   },
   "howToUse": {
@@ -265,7 +397,7 @@
             "Collages of your most played albums or artists, in grids from 2x2 to 10x10 and in a 2x6 layout.",
             "Periods from the last 7 days to your whole history.",
             "Wrapped, a year-in-review with your numbers, artist of the year and favorite tracks and albums.",
-            "All in Portuguese and English, with no sign-up."
+            "All in Portuguese, English and Spanish, with no sign-up."
           ]
         },
         {

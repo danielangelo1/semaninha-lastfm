@@ -19,7 +19,7 @@ header {
 }
 
 header h1 {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   font-size: 2.5em;
   color: #c3000d;
@@ -32,12 +32,13 @@ header h1 {
 
 .header-nav {
   display: flex;
-  gap: 1.5rem;
+  /* Leaves slack beside the logo: a nearly full row wraps while the font loads */
+  gap: 0.5rem;
   align-items: center;
 }
 
 .nav-link {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   text-decoration: none;
   color: #1a1a1a;
   font-weight: 500;
@@ -52,14 +53,14 @@ header h1 {
   color: #c3000d;
 }
 
-.wrapped-link {
+.nav-link-dot {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-/* Small "live" dot marking the seasonal feature */
-.wrapped-link::before {
+/* Small red dot marking something new or seasonal */
+.nav-link-dot::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -88,6 +89,7 @@ header h1 {
   }
 
   .header-nav {
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
     width: 100%;

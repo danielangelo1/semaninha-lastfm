@@ -1,0 +1,142 @@
+.lab {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.lab-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.lab-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c3000d;
+}
+
+.lab-hero h1 {
+  font-size: clamp(2.1rem, 6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #1a1a1a;
+}
+
+.lab-hero p {
+  max-width: 440px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #6b6b6b;
+}
+
+.lab-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lab-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lab-card:hover {
+  border-color: #e0b3b6;
+  box-shadow: 0 12px 30px -18px rgba(195, 0, 13, 0.45);
+}
+
+.lab-card:focus-visible {
+  outline: 3px solid #c3000d;
+  outline-offset: 3px;
+}
+
+.lab-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: start;
+}
+
+.lab-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #1a1a1a;
+}
+
+.lab-tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #c3000d;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lab-card-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #6b6b6b;
+}
+
+.lab-card-arrow {
+  flex-shrink: 0;
+  color: #b0b0b0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.lab-card:hover .lab-card-arrow {
+  color: #c3000d;
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-card,
+  .lab-card-arrow {
+    transition: none;
+  }
+
+  .lab-card:hover .lab-card-arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .lab {
+    padding: 1.5rem 0.25rem 3rem;
+    gap: 2rem;
+  }
+
+  .lab-hero p {
+    font-size: 0.9rem;
+  }
+}

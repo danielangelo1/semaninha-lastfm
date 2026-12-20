@@ -2,11 +2,17 @@ import { Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import LayoutDefault from "../layouts/LayoutDefault";
 import LoadingSpinner from "../components/LoadingSpinner/LoadingSpinner";
+import { getBasename, getLanguageFromPath } from "../i18n/languages";
 import { PAGES } from "./pages";
 
 const Home = PAGES["/"];
 const Privacy = PAGES["/privacy"];
 const Wrapped = PAGES["/wrapped"];
+const Lab = PAGES["/lab"];
+const Compatibility = PAGES["/lab/compatibility"];
+const Monthly = PAGES["/lab/monthly"];
+const Forgotten = PAGES["/lab/forgotten"];
+const Group = PAGES["/lab/group"];
 const HowToUse = PAGES["/how-to-use"];
 const Support = PAGES["/support"];
 const About = PAGES["/about"];
@@ -22,6 +28,11 @@ export const AppRoutes = () => {
           <Route path="/" element={<Home />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/wrapped" element={<Wrapped />} />
+          <Route path="/lab" element={<Lab />} />
+          <Route path="/lab/compatibility" element={<Compatibility />} />
+          <Route path="/lab/monthly" element={<Monthly />} />
+          <Route path="/lab/forgotten" element={<Forgotten />} />
+          <Route path="/lab/group" element={<Group />} />
           <Route path="/how-to-use" element={<HowToUse />} />
           <Route path="/support" element={<Support />} />
           <Route path="/about" element={<About />} />
@@ -36,7 +47,7 @@ export const AppRoutes = () => {
 
 const Router = () => {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={getBasename(getLanguageFromPath(window.location.pathname))}>
       <AppRoutes />
     </BrowserRouter>
   );

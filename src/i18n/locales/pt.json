@@ -1,4 +1,9 @@
 {
+  "language": {
+    "label": "Idioma",
+    "suggestion": "Ver esta página em português",
+    "dismiss": "Fechar sugestão de idioma"
+  },
   "home": {
     "description": "Mostre que você tem o melhor gosto músical do mundo! Use o semaninha para gerar colagens com os seus albuns mais ouvidos do Last.fm",
     "guidesTitle": "Primeira vez por aqui?",
@@ -107,6 +112,133 @@
       "cta": "Gerar meu Wrapped",
       "dismiss": "Agora não",
       "close": "Fechar aviso"
+    },
+    "banner": {
+      "eyebrow": "Novo · Wrapped {{year}}",
+      "title": "Seu ano em música numa imagem pro story",
+      "text": "Artista do ano, top músicas e álbuns e total de scrobbles, direto do seu Last.fm.",
+      "cta": "Gerar meu Wrapped"
+    }
+  },
+  "lab": {
+    "navLink": "Lab",
+    "eyebrow": "Semaninha Lab",
+    "title": "Experimentos",
+    "description": "Ferramentas novas que ainda estamos testando. Elas podem mudar, melhorar ou sair do ar.",
+    "new": "Novo",
+    "experimental": "Experimental",
+    "crumbAria": "Voltar para o Lab",
+    "usernameLabel": "Usuário do Last.fm",
+    "usernamePlaceholder": "seu usuário",
+    "period": "Período",
+    "generate": "Gerar",
+    "generating": "Gerando…",
+    "download": "Baixar imagem",
+    "canvasCta": "Faça o seu",
+    "experiments": {
+      "monthly": {
+        "title": "Seu artista de cada mês",
+        "description": "O artista que você mais ouviu em cada um dos últimos 12 meses, num calendário."
+      },
+      "forgotten": {
+        "title": "Artistas abandonados",
+        "description": "Seus favoritos de todos os tempos que você parou de ouvir."
+      },
+      "compatibility": {
+        "title": "Compatibilidade musical",
+        "description": "Compare seu Last.fm com o de um amigo: a porcentagem de compatibilidade e os artistas em comum numa imagem."
+      },
+      "group": {
+        "title": "Compatibilidade em grupo",
+        "description": "Junte de 3 a 5 amigos e veja quem combina com quem."
+      }
+    }
+  },
+  "compatibility": {
+    "eyebrow": "Compatibilidade musical",
+    "title": "Quanto vocês combinam?",
+    "description": "Compare seu Last.fm com o de um amigo e descubra a porcentagem de compatibilidade e os artistas que vocês dois ouvem.",
+    "userALabel": "Você",
+    "userBLabel": "Comparar com",
+    "userBPlaceholder": "usuário do amigo",
+    "period": "Período",
+    "generate": "Comparar",
+    "generating": "Comparando…",
+    "loading": "Calculando a compatibilidade…",
+    "success": "Compatibilidade calculada!",
+    "usernamesRequired": "Preencha os dois usuários do Last.fm",
+    "sameUser": "Escolha dois usuários diferentes",
+    "hint": "Compara os {{count}} artistas mais ouvidos de cada um no período.",
+    "altText": "Compatibilidade musical entre {{userA}} e {{userB}}: {{score}}%",
+    "tiers": {
+      "super": "Compatibilidade altíssima",
+      "veryHigh": "Compatibilidade muito alta",
+      "high": "Compatibilidade alta",
+      "medium": "Compatibilidade média",
+      "low": "Compatibilidade baixa",
+      "veryLow": "Compatibilidade muito baixa"
+    },
+    "canvas": {
+      "title": "Compatibilidade musical",
+      "sharedArtists": "Artistas em comum",
+      "noShared": "Nenhum artista em comum… ainda"
+    }
+  },
+  "group": {
+    "eyebrow": "Compatibilidade em grupo",
+    "title": "Quem combina com quem?",
+    "description": "Compare o Last.fm de 3 a 5 amigos e descubra a compatibilidade de cada dupla.",
+    "userLabel": "Pessoa {{number}}",
+    "add": "Adicionar pessoa",
+    "remove": "Remover pessoa {{number}}",
+    "notEnough": "Preencha pelo menos {{count}} usuários",
+    "duplicate": "Há usuários repetidos",
+    "hint": "De {{min}} a {{max}} pessoas. Compara os 200 artistas mais ouvidos de cada uma no período.",
+    "loading": "Comparando todo mundo…",
+    "success": "Compatibilidade do grupo calculada!",
+    "altText": "Compatibilidade musical entre {{users}}",
+    "canvas": {
+      "title": "Compatibilidade do grupo",
+      "bestPair": "Dupla mais compatível"
+    }
+  },
+  "monthly": {
+    "eyebrow": "Artista de cada mês",
+    "title": "Seu ano, mês a mês",
+    "description": "O artista que você mais ouviu em cada um dos últimos 12 meses, reunidos numa imagem.",
+    "hint": "Considera seus scrobbles dos últimos 12 meses, incluindo este.",
+    "loading": "Montando seu calendário…",
+    "success": "Seu calendário está pronto!",
+    "altText": "Artista mais ouvido em cada mês por {{user}}",
+    "canvas": {
+      "title": "Seu artista de cada mês",
+      "plays": "plays",
+      "empty": "Sem plays"
+    }
+  },
+  "forgotten": {
+    "eyebrow": "Artistas abandonados",
+    "title": "Quem você deixou pra trás?",
+    "description": "Seus artistas mais ouvidos de todos os tempos que não tocaram nenhuma vez nos últimos meses.",
+    "periodLabel": "Sem ouvir há",
+    "periods": {
+      "3month": "3 meses",
+      "6month": "6 meses",
+      "12month": "1 ano"
+    },
+    "since": {
+      "3month": "Nenhum play nos últimos 3 meses",
+      "6month": "Nenhum play nos últimos 6 meses",
+      "12month": "Nenhum play no último ano"
+    },
+    "hint": "Procura entre os seus {{count}} artistas mais ouvidos de todos os tempos.",
+    "loading": "Procurando quem ficou pra trás…",
+    "success": "Encontramos seus abandonados!",
+    "altText": "Artistas que {{user}} parou de ouvir",
+    "canvas": {
+      "title": "Artistas abandonados",
+      "plays": "plays no total",
+      "none": "Você continua ouvindo todos os seus favoritos"
     }
   },
   "howToUse": {
@@ -265,7 +397,7 @@
             "Colagens dos seus álbuns ou artistas mais ouvidos, em grids de 2x2 a 10x10 e no formato 2x6.",
             "Períodos que vão dos últimos 7 dias até todo o seu histórico.",
             "O Wrapped, uma retrospectiva do ano com seus números, o artista do ano e suas músicas e álbuns favoritos.",
-            "Tudo em português e inglês, sem cadastro."
+            "Tudo em português, inglês e espanhol, sem cadastro."
           ]
         },
         {

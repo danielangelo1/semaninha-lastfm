@@ -1,25 +1,32 @@
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
+import { useLanguage } from "../../hooks/useLanguage";
+import { LANGUAGES, localizePath } from "../../i18n/languages";
+import { saveLanguage } from "../../i18n/preference";
 import "./LanguageSwitcher.css";
 
+// Plain links: each language is a separate set of pages, and crawlers follow them
 const LanguageSwitcher = () => {
-  const { i18n } = useTranslation();
-
-  const toggleLanguage = () => {
-    const newLang = i18n.language?.startsWith("pt") ? "en" : "pt";
-    i18n.changeLanguage(newLang);
-  };
-
-  const currentLang = i18n.language?.startsWith("pt") ? "PT" : "EN";
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const current = useLanguage();
 
   return (
-    <button
-      className="language-switcher"
-      onClick={toggleLanguage}
-      aria-label={`Switch to ${currentLang === "PT" ? "English" : "Português"}`}
-      title={currentLang === "PT" ? "Switch to English" : "Mudar para Português"}
-    >
-      {currentLang === "PT" ? "EN" : "PT"}
-    </button>
+    <div className="language-switcher" role="group" aria-label={t("language.label")}>
+      {LANGUAGES.map(({ code, name, htmlLang }) => (
+        <a
+          key={code}
+          href={localizePath(pathname, code)}
+          hrefLang={code}
+          lang={htmlLang}
+          aria-label={name}
+          aria-current={code === current ? "true" : undefined}
+          onClick={() => saveLanguage(code)}
+        >
+          {code.toUpperCase()}
+        </a>
+      ))}
+    </div>
   );
 };
 

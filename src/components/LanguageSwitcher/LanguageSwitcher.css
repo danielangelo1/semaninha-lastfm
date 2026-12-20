@@ -1,17 +1,24 @@
 .language-switcher {
-  background: transparent;
-  border: 1.5px solid #c3000d;
-  color: #c3000d;
-  font-family: "Poppins", sans-serif;
-  font-weight: 600;
-  font-size: 0.8rem;
-  padding: 4px 10px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  display: flex;
+  gap: 2px;
 }
 
-.language-switcher:hover {
+.language-switcher a {
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: #c3000d;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.language-switcher a:hover {
+  background-color: rgba(195, 0, 13, 0.08);
+}
+
+.language-switcher a[aria-current] {
   background-color: #c3000d;
   color: white;
 }

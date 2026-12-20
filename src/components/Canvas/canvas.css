@@ -10,3 +10,18 @@
   left: 0;
   z-index: 999;
 }
+
+.canvas-slot {
+  width: 100%;
+}
+
+.canvas-slot-empty {
+  background-color: #ececec;
+}
+
+.canvas-result {
+  display: block;
+  width: 100%;
+  /* Room above the collage when the page scrolls to it */
+  scroll-margin-top: 1rem;
+}

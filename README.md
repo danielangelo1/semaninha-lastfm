@@ -13,7 +13,7 @@ O Site **Semaninha** é um gerador de colagem dos albuns, artistas ou faixas mai
 - **React Hook Form**
 - **React Router**
 - **Zod** (validação de env/schemas)
-- **i18next** (pt/en)
+- **i18next** (pt/en/es)
 - **Axios**
 - **Phosphor Icons**
 - **Vitest** + **Testing Library** + **MSW**

@@ -81,7 +81,7 @@
   border-radius: 999px;
   background: transparent;
   color: #6b6b6b;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   cursor: pointer;
   transition: color 0.2s ease;

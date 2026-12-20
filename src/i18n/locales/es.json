@@ -1,0 +1,427 @@
+{
+  "language": {
+    "label": "Idioma",
+    "suggestion": "Ver esta página en español",
+    "dismiss": "Cerrar sugerencia de idioma"
+  },
+  "home": {
+    "description": "¡Demuestra que tienes el mejor gusto musical del mundo! Usa semaninha para generar collages con tus álbumes más escuchados de Last.fm",
+    "guidesTitle": "¿Es tu primera vez aquí?",
+    "guides": {
+      "howToUse": "Guía paso a paso",
+      "scrobble": "Qué es un scrobble",
+      "connectPlayer": "Cómo conectar Spotify a Last.fm"
+    }
+  },
+  "form": {
+    "username": "Nombre de usuario",
+    "usernamePlaceholder": "Escribe tu usuario de Last.fm",
+    "period": "Período",
+    "periodSelect": "Selecciona el período",
+    "size": "Tamaño",
+    "sizeSelect": "Selecciona el tamaño de la cuadrícula",
+    "type": "Tipo",
+    "typeSelect": "Selecciona el tipo de imagen",
+    "showAlbumName": "Mostrar nombre del álbum/artista",
+    "showPlayCount": "Mostrar número de reproducciones",
+    "generate": "Generar"
+  },
+  "periods": {
+    "7day": "Últimos 7 días",
+    "1month": "Último mes",
+    "3month": "Últimos 3 meses",
+    "6month": "Últimos 6 meses",
+    "12month": "Último año",
+    "overall": "Todo el historial"
+  },
+  "types": {
+    "album": "Álbumes",
+    "artist": "Artistas",
+    "track": "Canciones"
+  },
+  "errors": {
+    "userNotFound": "Usuario no encontrado",
+    "insufficientData": "No tienes datos suficientes para generar la imagen :(, prueba con un tamaño más pequeño",
+    "apiError": "Error en la solicitud",
+    "userRequired": "El usuario es obligatorio",
+    "periodRequired": "El período es obligatorio"
+  },
+  "errorBoundary": {
+    "title": "¡Ups! Algo salió mal",
+    "message": "Ocurrió un error inesperado. Intenta recargar la página o contáctanos si el problema persiste.",
+    "details": "Detalles técnicos",
+    "retry": "Intentar de nuevo"
+  },
+  "canvas": {
+    "loading": "Generando tu collage",
+    "loadingAria": "Cargando collage de Last.fm",
+    "altText": "Collage {{grid}} con los {{type}} más escuchados de {{user}} ({{period}})"
+  },
+  "footer": {
+    "developedBy": "Desarrollado por",
+    "privacy": "Política de Privacidad",
+    "howToUse": "Cómo usar",
+    "support": "Apoya a semaninha",
+    "about": "Acerca de"
+  },
+  "privacy": {
+    "title": "Política de Privacidad - Semaninha",
+    "intro": "Tus datos se recopilan solo para generar el collage y no se almacenan en ningún servidor. El sitio utiliza la API de Last.fm para obtener los datos del usuario y los álbumes más escuchados.",
+    "dataCollected": "Los datos recopilados son:",
+    "dataUsername": "Nombre de usuario",
+    "dataPeriod": "Período de tiempo",
+    "dataSize": "Tamaño del collage",
+    "dataDisplay": "Si se deben mostrar el nombre del álbum/artista y el número de reproducciones",
+    "noSharing": "Los datos del formulario (usuario, período, tamaño y preferencias de visualización) no se comparten con terceros más allá de la consulta a la API de Last.fm.",
+    "analyticsTitle": "Cookies y anuncios",
+    "analyticsText": "Este sitio utiliza Google Analytics y Google AdSense, que pueden usar cookies para recopilar datos de navegación y mostrar anuncios. Estos servicios son operados por Google, siguen la política de privacidad propia de Google y no están bajo nuestro control.",
+    "contact": "Para más información, escríbenos al correo:"
+  },
+  "wrapped": {
+    "title": "Tu año en música",
+    "description": "Tus artistas, álbumes y canciones más escuchados de {{year}}, reunidos en una imagen lista para compartir.",
+    "usernameLabel": "Usuario de Last.fm",
+    "usernamePlaceholder": "tu usuario",
+    "usernameAria": "Nombre de usuario de Last.fm",
+    "generate": "Generar",
+    "generating": "Generando…",
+    "loading": "Preparando tu Wrapped…",
+    "success": "Tu Wrapped está listo",
+    "usernameRequired": "Escribe tu nombre de usuario de Last.fm",
+    "altText": "Wrapped {{year}} de {{user}}",
+    "download": "Descargar imagen",
+    "downloadAria": "Descargar imagen del Wrapped",
+    "eyebrow": "Semaninha Wrapped · {{year}}",
+    "generateAria": "Generar Wrapped {{year}}",
+    "hint": "Incluye tus scrobbles desde el 1 de enero hasta hoy.",
+    "canvas": {
+      "scrobbles": "Scrobbles",
+      "artists": "Artistas",
+      "albums": "Álbumes",
+      "topTracks": "Canciones",
+      "topAlbums": "Álbumes",
+      "subtitle": "Tu año en música",
+      "topArtist": "Artista del año",
+      "plays": "escuchas",
+      "dailyAverage": "Promedio diario"
+    },
+    "announcement": {
+      "eyebrow": "Nuevo",
+      "title": "Llegó el Wrapped {{year}}",
+      "text": "Tus artistas, álbumes y canciones más escuchados del año en una imagen lista para compartir.",
+      "cta": "Generar mi Wrapped",
+      "dismiss": "Ahora no",
+      "close": "Cerrar aviso"
+    },
+    "banner": {
+      "eyebrow": "Nuevo · Wrapped {{year}}",
+      "title": "Tu año en música en una imagen para tu story",
+      "text": "Artista del año, top de canciones y álbumes y total de scrobbles, directo de tu Last.fm.",
+      "cta": "Generar mi Wrapped"
+    }
+  },
+  "lab": {
+    "navLink": "Lab",
+    "eyebrow": "Semaninha Lab",
+    "title": "Experimentos",
+    "description": "Herramientas nuevas que todavía estamos probando. Pueden cambiar, mejorar o desaparecer.",
+    "new": "Nuevo",
+    "experimental": "Experimental",
+    "crumbAria": "Volver al Lab",
+    "usernameLabel": "Usuario de Last.fm",
+    "usernamePlaceholder": "tu usuario",
+    "period": "Período",
+    "generate": "Generar",
+    "generating": "Generando…",
+    "download": "Descargar imagen",
+    "canvasCta": "Haz el tuyo",
+    "experiments": {
+      "monthly": {
+        "title": "Tu artista de cada mes",
+        "description": "El artista que más escuchaste en cada uno de los últimos 12 meses, en un calendario."
+      },
+      "forgotten": {
+        "title": "Artistas olvidados",
+        "description": "Tus favoritos de todos los tiempos que dejaste de escuchar."
+      },
+      "compatibility": {
+        "title": "Compatibilidad musical",
+        "description": "Compara tu Last.fm con el de un amigo: el porcentaje de compatibilidad y los artistas en común en una imagen."
+      },
+      "group": {
+        "title": "Compatibilidad en grupo",
+        "description": "Reúne de 3 a 5 amigos y descubre quién combina con quién."
+      }
+    }
+  },
+  "compatibility": {
+    "eyebrow": "Compatibilidad musical",
+    "title": "¿Qué tan compatibles son?",
+    "description": "Compara tu Last.fm con el de un amigo y descubre el porcentaje de compatibilidad y los artistas que ambos escuchan.",
+    "userALabel": "Tú",
+    "userBLabel": "Comparar con",
+    "userBPlaceholder": "usuario de tu amigo",
+    "period": "Período",
+    "generate": "Comparar",
+    "generating": "Comparando…",
+    "loading": "Calculando la compatibilidad…",
+    "success": "¡Compatibilidad calculada!",
+    "usernamesRequired": "Completa los dos usuarios de Last.fm",
+    "sameUser": "Elige dos usuarios diferentes",
+    "hint": "Compara los {{count}} artistas más escuchados de cada uno en el período.",
+    "altText": "Compatibilidad musical entre {{userA}} y {{userB}}: {{score}}%",
+    "tiers": {
+      "super": "Compatibilidad altísima",
+      "veryHigh": "Compatibilidad muy alta",
+      "high": "Compatibilidad alta",
+      "medium": "Compatibilidad media",
+      "low": "Compatibilidad baja",
+      "veryLow": "Compatibilidad muy baja"
+    },
+    "canvas": {
+      "title": "Compatibilidad musical",
+      "sharedArtists": "Artistas en común",
+      "noShared": "Ningún artista en común… todavía"
+    }
+  },
+  "group": {
+    "eyebrow": "Compatibilidad en grupo",
+    "title": "¿Quién combina con quién?",
+    "description": "Compara el Last.fm de 3 a 5 amigos y descubre la compatibilidad de cada dúo.",
+    "userLabel": "Persona {{number}}",
+    "add": "Agregar persona",
+    "remove": "Quitar persona {{number}}",
+    "notEnough": "Completa al menos {{count}} usuarios",
+    "duplicate": "Hay usuarios repetidos",
+    "hint": "De {{min}} a {{max}} personas. Compara los 200 artistas más escuchados de cada una en el período.",
+    "loading": "Comparando a todos…",
+    "success": "¡Compatibilidad del grupo calculada!",
+    "altText": "Compatibilidad musical entre {{users}}",
+    "canvas": {
+      "title": "Compatibilidad del grupo",
+      "bestPair": "Dúo más compatible"
+    }
+  },
+  "monthly": {
+    "eyebrow": "Artista de cada mes",
+    "title": "Tu año, mes a mes",
+    "description": "El artista que más escuchaste en cada uno de los últimos 12 meses, reunidos en una imagen.",
+    "hint": "Incluye tus scrobbles de los últimos 12 meses, contando este.",
+    "loading": "Preparando tu calendario…",
+    "success": "¡Tu calendario está listo!",
+    "altText": "Artista más escuchado en cada mes por {{user}}",
+    "canvas": {
+      "title": "Tu artista de cada mes",
+      "plays": "escuchas",
+      "empty": "Sin escuchas"
+    }
+  },
+  "forgotten": {
+    "eyebrow": "Artistas olvidados",
+    "title": "¿A quién dejaste atrás?",
+    "description": "Tus artistas más escuchados de todos los tiempos que no sonaron ni una vez en los últimos meses.",
+    "periodLabel": "Sin escuchar desde hace",
+    "periods": {
+      "3month": "3 meses",
+      "6month": "6 meses",
+      "12month": "1 año"
+    },
+    "since": {
+      "3month": "Sin escuchas desde hace 3 meses",
+      "6month": "Sin escuchas desde hace 6 meses",
+      "12month": "Sin escuchas desde hace 1 año"
+    },
+    "hint": "Busca entre tus {{count}} artistas más escuchados de todos los tiempos.",
+    "loading": "Buscando a quién dejaste atrás…",
+    "success": "¡Encontramos a tus olvidados!",
+    "altText": "Artistas que {{user}} dejó de escuchar",
+    "canvas": {
+      "title": "Artistas olvidados",
+      "plays": "escuchas en total",
+      "none": "Sigues escuchando a todos tus favoritos"
+    }
+  },
+  "howToUse": {
+    "navLink": "Cómo usar",
+    "eyebrow": "Guía rápida",
+    "title": "Cómo usar semaninha",
+    "intro": "Semaninha crea collages con lo que más escuchaste, a partir de tu historial de Last.fm. Para eso, necesitas una cuenta allí que registre lo que escuchas.",
+    "steps": {
+      "account": {
+        "title": "Crea una cuenta en Last.fm",
+        "text": "Es gratis. Last.fm guarda el historial de todo lo que escuchas, y de ahí saca los datos semaninha.",
+        "link": "Crear cuenta en Last.fm"
+      },
+      "connect": {
+        "title": "Conecta tu reproductor",
+        "text": "Cada canción que escuchas se convierte en un \"scrobble\" en tu perfil. Spotify se conecta directamente en la configuración de Last.fm, en Aplicaciones. Para otros reproductores, usa apps o extensiones de navegador como Web Scrobbler.",
+        "link": "Abrir aplicaciones de Last.fm"
+      },
+      "listen": {
+        "title": "Escucha música",
+        "text": "Last.fm solo registra a partir del momento en que conectas. Si la cuenta es nueva, empieza con el período \"Últimos 7 días\" y una cuadrícula pequeña, y ve aumentando a medida que crece tu historial."
+      },
+      "generate": {
+        "title": "Genera tu collage",
+        "text": "En la página de inicio, escribe tu nombre de usuario de Last.fm (no el de Spotify), elige el período, el tamaño de la cuadrícula y el tipo, y haz clic en Generar. Después solo tienes que descargar la imagen."
+      }
+    },
+    "faqTitle": "Preguntas frecuentes",
+    "faq": {
+      "notFound": {
+        "question": "Me apareció \"Usuario no encontrado\"",
+        "answer": "Comprueba que escribiste el nombre de tu perfil de Last.fm exactamente como aparece en last.fm/user/tu-nombre."
+      },
+      "notEnough": {
+        "question": "Me dice que no tengo datos suficientes",
+        "answer": "Todavía no has escuchado suficientes álbumes o artistas diferentes para llenar la cuadrícula en ese período. Elige una cuadrícula más pequeña o un período más largo."
+      },
+      "noImage": {
+        "question": "Algunas portadas salieron en negro",
+        "answer": "Last.fm no tiene una imagen registrada para esos álbumes, así que el espacio se rellena de negro."
+      }
+    },
+    "cta": "Generar mi collage"
+  },
+  "support": {
+    "eyebrow": "Apoya",
+    "title": "Ayuda a mantener semaninha en línea",
+    "intro": "Semaninha es gratis y no requiere registro, pero mantenerlo en línea tiene costos: alojamiento, dominio y el servidor que se comunica con Last.fm. Si el sitio ya generó algún collage que te gustó, considera contribuir con cualquier monto.",
+    "pixLabel": "Clave Pix (Brasil)",
+    "copy": "Copiar clave",
+    "copied": "¡Copiada!",
+    "copyError": "No se pudo copiar. Selecciona la clave y cópiala manualmente.",
+    "pixNote": "Cualquier monto ayuda, y todo se destina a los costos del sitio. ¡Gracias!",
+    "otherTitle": "Otras formas de ayudar",
+    "other": {
+      "share": "Comparte tus collages y menciona semaninha.net",
+      "star": "Deja una estrella en el repositorio de GitHub",
+      "feedback": "¿Encontraste un error o tienes una idea? Abre un issue en GitHub"
+    },
+    "github": "Ver en GitHub"
+  },
+  "articles": {
+    "nextSteps": "Próximos pasos",
+    "links": {
+      "generate": "Generar mi collage",
+      "scrobble": "Qué es un scrobble",
+      "connectPlayer": "Cómo conectar tu reproductor",
+      "howToUse": "Cómo usar semaninha",
+      "support": "Apoya a semaninha"
+    },
+    "scrobble": {
+      "eyebrow": "Guía",
+      "title": "¿Qué es un scrobble?",
+      "intro": "Un scrobble es el registro que Last.fm guarda cada vez que escuchas una canción. Con la suma de tus scrobbles, Last.fm arma tu historial, tus estadísticas y los rankings de tus artistas, álbumes y canciones más escuchados, y con ese historial semaninha crea los collages.",
+      "sections": [
+        {
+          "title": "Cómo se registra un scrobble",
+          "paragraphs": [
+            "Cuando tu cuenta de Last.fm está conectada a un reproductor, este le avisa a Last.fm de cada canción que escuchas. El registro guarda la canción, el artista, el álbum y la hora en que la escuchaste.",
+            "No todas las reproducciones cuentan. Según la regla de Last.fm, la canción debe durar más de 30 segundos y escucharse hasta la mitad o durante 4 minutos, lo que ocurra primero. Saltar una canción al principio no genera un scrobble."
+          ]
+        },
+        {
+          "title": "Qué puedes hacer con tus scrobbles",
+          "items": [
+            "Ver cuántas veces escuchaste cada artista, álbum y canción, en cualquier período.",
+            "Seguir cómo cambia tu gusto a lo largo de los meses y los años.",
+            "Comparar tu gusto con el de tus amigos en Last.fm.",
+            "Generar collages y retrospectivas, como los de semaninha y el Wrapped."
+          ]
+        },
+        {
+          "title": "El historial empieza cuando conectas",
+          "paragraphs": [
+            "Last.fm no importa lo que escuchaste antes de conectar el reproductor. Por eso, en una cuenta nueva, los períodos más cortos, como los últimos 7 días, son los primeros en tener datos suficientes para un collage. Con el tiempo, los períodos más largos se van completando."
+          ]
+        },
+        {
+          "title": "Scrobbles y privacidad",
+          "paragraphs": [
+            "Por defecto, el historial de scrobbles de un perfil de Last.fm es público, y así es como semaninha puede leer los datos solo con el nombre de usuario, sin contraseña. Si no quieres que se registre una sesión, usa las opciones de tu reproductor: en Spotify, por ejemplo, las sesiones privadas no se envían a Last.fm."
+          ]
+        }
+      ]
+    },
+    "connectPlayer": {
+      "eyebrow": "Guía",
+      "title": "Cómo conectar tu reproductor a Last.fm",
+      "intro": "Para que semaninha cree tus collages, Last.fm necesita saber qué escuchas. Eso ocurre cuando conectas tu reproductor de música a tu cuenta de Last.fm. Mira cómo hacerlo en los servicios más comunes.",
+      "sections": [
+        {
+          "title": "Spotify",
+          "paragraphs": [
+            "Spotify tiene integración oficial con Last.fm, y la conexión se hace desde el sitio de Last.fm:"
+          ],
+          "items": [
+            "Entra en tu cuenta en last.fm y abre Configuración.",
+            "Ve a la pestaña Aplicaciones y busca Spotify Scrobbling.",
+            "Haz clic en Conectar y autoriza el acceso en la pantalla de Spotify."
+          ]
+        },
+        {
+          "title": "Después de conectar Spotify",
+          "paragraphs": [
+            "La integración funciona por cuenta, no por dispositivo: se registra lo que escuches en el celular, en la computadora o en altavoces conectados a Spotify. Las canciones suelen aparecer en tu perfil de Last.fm unos minutos después de sonar. Las sesiones privadas de Spotify no se registran."
+          ]
+        },
+        {
+          "title": "Otros servicios y reproductores",
+          "items": [
+            "Busca \"Last.fm\" o \"scrobble\" en la configuración de tu app: algunos servicios ofrecen la conexión directamente en la cuenta.",
+            "Reproductores en el navegador, como YouTube Music, SoundCloud y Bandcamp: la extensión Web Scrobbler, para Chrome y Firefox, registra lo que suena en esos sitios.",
+            "En Android, apps como Pano Scrobbler registran lo que otros reproductores de música están tocando en el celular.",
+            "Apple Music no tiene integración propia con Last.fm; hay que usar una app de terceros que haga los scrobbles."
+          ]
+        },
+        {
+          "title": "Mi música no aparece en Last.fm",
+          "items": [
+            "Comprueba que la conexión esté activa en Configuración → Aplicaciones en el sitio de Last.fm.",
+            "Recuerda que las canciones muy cortas o saltadas al principio no cuentan como scrobble.",
+            "Si estás usando semaninha, escribe el nombre de usuario de Last.fm, no el de Spotify.",
+            "Semaninha solo ve lo que ya está en tu perfil de Last.fm: si la canción no aparece allí, tampoco aparece en el collage."
+          ]
+        }
+      ]
+    },
+    "about": {
+      "eyebrow": "Acerca de",
+      "title": "Acerca de semaninha",
+      "intro": "Semaninha es un sitio gratuito para transformar tu historial de Last.fm en imágenes: collages con los álbumes y artistas que más escuchaste y, a fin de año, una retrospectiva en formato de story.",
+      "sections": [
+        {
+          "title": "Qué hace el sitio",
+          "items": [
+            "Collages de tus álbumes o artistas más escuchados, en cuadrículas de 2x2 a 10x10 y en formato 2x6.",
+            "Períodos que van desde los últimos 7 días hasta todo tu historial.",
+            "El Wrapped, una retrospectiva del año con tus números, el artista del año y tus canciones y álbumes favoritos.",
+            "Todo en portugués, inglés y español, sin registro."
+          ]
+        },
+        {
+          "title": "Cómo funciona por dentro",
+          "paragraphs": [
+            "Los datos vienen de la API pública de Last.fm, consultada a partir del nombre de usuario que escribes; no se pide ninguna contraseña. Las fotos de los artistas vienen de Spotify. La imagen se crea en tu propio navegador, y el sitio no guarda tu historial en ningún servidor. Los detalles están en la Política de Privacidad."
+          ]
+        },
+        {
+          "title": "Quién lo hace",
+          "paragraphs": [
+            "Semaninha es creado y mantenido por Daniel Ângelo, desarrollador y usuario de Last.fm. El código es abierto y está en GitHub, donde también puedes sugerir ideas y reportar problemas."
+          ]
+        },
+        {
+          "title": "Cómo se mantiene el sitio",
+          "paragraphs": [
+            "Mantener el sitio en línea tiene costos de alojamiento y dominio. Se cubren con anuncios y con contribuciones de quienes lo usan: si semaninha ya generó un collage que te gustó, la página Apoya muestra cómo ayudar."
+          ]
+        }
+      ]
+    },
+    "common": {
+      "loading": "Cargando..."
+    }
+  }
+}
