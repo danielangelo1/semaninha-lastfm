@@ -46,7 +46,7 @@ Adicionar uma página exige mexer em **quatro** lugares, que precisam ficar sinc
 3. `src/constants/seo.ts` — `PAGE_META` (título/descrição em cada idioma; entra no prerender e no sitemap).
 4. `scripts/prerender.js` — `PAGE_SOURCES` (caminho do arquivo fonte, para achar os chunks no manifest).
 
-O build roda um segundo bundle SSR (`src/entry-server.tsx`, `StaticRouter`) e `scripts/prerender.js` gera um HTML por rota e idioma com metatags, `hreflang`, CSS/modulepreload do chunk e `sitemap.xml`. O prerender falha o build se uma tag esperada sumir do `index.html` — mexer nas meta tags do template exige ajustar o script. `main.tsx` faz `preloadPage(pathname)` antes do `createRoot` para não piscar o fallback do Suspense sobre o HTML prerenderizado. `vercel.json` usa `cleanUrls` e reescreve tudo (exceto `assets/`) para `/`; também define a CSP — novos domínios de imagem/API precisam ser liberados lá.
+O build roda um segundo bundle SSR (`src/entry-server.tsx`, `StaticRouter`) e `scripts/prerender.js` gera um HTML por rota e idioma com metatags, `hreflang`, CSS/modulepreload do chunk, `sitemap.xml` e `llms.txt`. O prerender falha o build se uma tag esperada sumir do `index.html` — mexer nas meta tags do template exige ajustar o script. `main.tsx` faz `preloadPage(pathname)` antes do `createRoot` para não piscar o fallback do Suspense sobre o HTML prerenderizado. `vercel.json` usa `cleanUrls` e reescreve para `/` os caminhos desconhecidos, exceto `assets/`, `.well-known/` e os que têm extensão (arquivo inexistente devolve 404); também define a CSP — novos domínios de imagem/API precisam ser liberados lá.
 
 ### Wrapped (sazonal)
 
@@ -68,7 +68,7 @@ Para adicionar um experimento: entrada em `LAB_EXPERIMENTS`, textos em `lab.expe
 
 `sentry.config.ts` (só em produção), `chunkReload.ts` (recarrega uma vez em `vite:preloadError` após deploy), `webVitals.ts`, `queryClient.ts`, `polyfills.ts`.
 
-Analytics: Google Analytics (gtag em `index.html`) + Vercel Web Analytics (tag `/_vercel/insights/script.js` no `index.html`, same-origin; não adicionar o pacote `@vercel/analytics`, contaria em dobro). A CSP do `vercel.json` já quebrou o GA uma vez (jun–nov/2026, `connect-src` sem `*.google-analytics.com`) — ao mexer na CSP, confira no DevTools que os hits `g/collect` continuam saindo.
+Analytics: Google Analytics (gtag em `index.html`) + Vercel Web Analytics (tag `/_vercel/insights/script.js` no `index.html`, same-origin; não adicionar o pacote `@vercel/analytics`, contaria em dobro). A CSP do `vercel.json` já quebrou o GA uma vez (jun–nov/2026, `connect-src` sem `*.google-analytics.com`) — ao mexer na CSP, confira no DevTools que os hits `g/collect` continuam saindo e que nada do AdSense aparece bloqueado. O AdSense só garante suporte a CSP com nonce (inviável em HTML estático): a lista de domínios pode precisar de novos itens com o tempo.
 
 ## i18n
 
