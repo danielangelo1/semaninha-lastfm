@@ -19,7 +19,7 @@ header {
 }
 
 header h1 {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   font-size: 2.5em;
   color: #c3000d;
@@ -32,12 +32,13 @@ header h1 {
 
 .header-nav {
   display: flex;
-  gap: 1.5rem;
+  /* Leaves slack beside the logo: a nearly full row wraps while the font loads */
+  gap: 0.5rem;
   align-items: center;
 }
 
 .nav-link {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   text-decoration: none;
   color: #1a1a1a;
   font-weight: 500;

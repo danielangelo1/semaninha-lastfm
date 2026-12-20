@@ -59,7 +59,7 @@
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 500;
   color: #1a1a1a;
@@ -75,7 +75,7 @@
   border-radius: 999px;
   background: #1a1a1a;
   color: #ffffff;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;

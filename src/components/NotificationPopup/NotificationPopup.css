@@ -21,7 +21,7 @@
   padding: 20px;
   color: #333333;
   position: relative;
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .notification-close {
@@ -105,7 +105,7 @@
   color: white;
   border: 1px solid #c3000d;
   text-transform: uppercase;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
 }
 
 .notification-btn.primary:hover {
@@ -118,7 +118,7 @@
   color: #c3000d;
   border: 1px solid #c3000d;
   text-transform: uppercase;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
 }
 
 .notification-btn.secondary:hover {

@@ -16,7 +16,7 @@ form button {
   text-transform: uppercase;
   cursor: pointer;
   width: 100px;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   width: 100%;
 }
 

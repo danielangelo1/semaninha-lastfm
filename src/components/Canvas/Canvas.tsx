@@ -1,4 +1,4 @@
-import  { useEffect, useRef, useState, memo, SyntheticEvent } from "react";
+import { useEffect, useRef, useState, memo, SyntheticEvent } from "react";
 import { scrollToResult } from "../../utils/scroll";
 import { UserRequest } from "../../types/userRequest";
 import { Audio } from "react-loader-spinner";
@@ -10,12 +10,15 @@ import {
   createSpotifyImage,
   createTrackImage,
 } from "../../utils/generateCanvas";
-import { parseGridSize } from "../../helpers/grid.helper";
+import { getGridDimensions, parseGridSize } from "../../helpers/grid.helper";
 import { getErrorKey } from "../../helpers/errors.helper";
 import { useTranslation } from "react-i18next";
 
+type CollageData = ArtistApiResponse | AlbumApiResponse | TrackApiResponse;
+
 interface ImageRendererProps {
-  data: ArtistApiResponse | AlbumApiResponse | TrackApiResponse;
+  /** Null while it's being fetched */
+  data: CollageData | null;
   userInput: UserRequest;
 }
 
@@ -23,8 +26,12 @@ const ImageRenderer = ({
   data,
   userInput,
 }: ImageRendererProps) => {
-  const [imageSrc, setImageSrc] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  // The last drawing and what it was made from; imageSrc is null when it failed
+  const [drawing, setDrawing] = useState<{
+    data: CollageData;
+    userInput: UserRequest;
+    imageSrc: string | null;
+  } | null>(null);
   const { t } = useTranslation();
   const { columns, rows } = parseGridSize(userInput.limit);
   const gridLabel = `${columns}x${rows}`;
@@ -42,33 +49,47 @@ const ImageRenderer = ({
   };
 
   useEffect(() => {
-    setLoading(true);
-    setImageSrc(null);
+    if (!data) return;
+    // A newer collage wins over one still being drawn
+    let current = true;
 
-    const fetchData = async () => {
+    const draw = async () => {
+      let imageSrc: string | null = null;
       try {
         if ("topalbums" in data) {
-          setImageSrc(await createAlbumImage(data, userInput));
+          imageSrc = await createAlbumImage(data, userInput);
         } else if ("topartists" in data) {
-          setImageSrc(await createSpotifyImage(data, userInput));
+          imageSrc = await createSpotifyImage(data, userInput);
         } else if ("toptracks" in data) {
-          setImageSrc(await createTrackImage(data, userInput));
+          imageSrc = await createTrackImage(data, userInput);
         }
       } catch (error) {
-        toast.error(t(`errors.${getErrorKey(error)}`));
-      } finally {
-        setLoading(false);
+        if (current) toast.error(t(`errors.${getErrorKey(error)}`));
       }
+      if (current) setDrawing({ data, userInput, imageSrc });
     };
 
-    fetchData();
+    draw();
+    return () => {
+      current = false;
+    };
   }, [data, userInput, t]);
 
+  const isDrawn = data !== null && drawing?.data === data && drawing.userInput === userInput;
+  const imageSrc = isDrawn ? drawing.imageSrc : null;
+  if (isDrawn && !imageSrc) return null;
+
+  const { width, height } = getGridDimensions(userInput.limit);
+
+  // Takes the collage's exact space from the click on, so nothing below moves when it arrives
   return (
-    <>
-      {loading && (
-        <div 
-          role="status" 
+    <div
+      className={`canvas-slot${imageSrc ? "" : " canvas-slot-empty"}`}
+      style={{ maxWidth: width, aspectRatio: `${width} / ${height}` }}
+    >
+      {data && !imageSrc && (
+        <div
+          role="status"
           aria-live="polite"
           aria-label={t("canvas.loading")}
         >
@@ -81,9 +102,9 @@ const ImageRenderer = ({
           />
         </div>
       )}
-      {!loading && imageSrc && (
-        <img 
-          src={imageSrc} 
+      {imageSrc && (
+        <img
+          src={imageSrc}
           alt={t("canvas.altText", {
             grid: gridLabel,
             type: t(`types.${userInput.type ?? "album"}`).toLocaleLowerCase(),
@@ -94,10 +115,9 @@ const ImageRenderer = ({
           role="img"
           className="canvas-result"
           onLoad={handleImageLoad}
-          style={{ maxWidth: "100%" }}
         />
       )}
-    </>
+    </div>
   );
 };
 
