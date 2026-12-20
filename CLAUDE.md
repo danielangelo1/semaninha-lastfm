@@ -13,6 +13,7 @@ npm run lint           # ESLint 9 (flat config)
 npm run type-check     # tsc --noEmit (config/tsconfig.json)
 npm run test:run       # Vitest uma vez; `npm test` = watch
 npx vitest run --config config/vite.config.ts src/helpers/__tests__/grid.helper.test.ts  # um arquivo
+npm run test:e2e       # Playwright (build de produção, desktop e celular)
 npm run build          # tsc + vite build + prerender (SSR)
 npm run ci             # lint + type-check + build
 ```
@@ -30,7 +31,7 @@ O CI (`.github/workflows/ci.yml` e `test.yml`) roda lint, type-check, build, `te
 
 Fluxo principal (grid): `pages/Home` → `components/UserInput` (react-hook-form, persiste no localStorage via `useLocalStorage`/`STORAGE_KEYS`) → `hooks/useLastFmData` (mutation do TanStack Query) → `services/LastFMService` → `/api/lastfm` → `components/Canvas` chama `utils/generateCanvas` e mostra o PNG.
 
-- **`src/services/`** — só I/O de rede. `api.ts` define as instâncias axios (`api` = proxy Last.fm, `spotifyApi`, `musicBrainzApi`). `LastFMService.ts` passa toda resposta por `requestLastFm`, que valida com os schemas Zod de `src/schemas/lastfmResponse.schema.ts` e converte erros em `AppError`. Estado mutável de módulo (cache de token) fica isolado em arquivo próprio, como `spotifyAuth.ts`.
+- **`src/services/`** — só I/O de rede. `api.ts` define as instâncias axios (`api` = proxy Last.fm, `spotifyApi`). `LastFMService.ts` passa toda resposta por `requestLastFm`, que valida com os schemas Zod de `src/schemas/lastfmResponse.schema.ts` e converte erros em `AppError`. Estado mutável de módulo (cache de token) fica isolado em arquivo próprio, como `spotifyAuth.ts`.
 - **`src/utils/`** — lógica pura e desenho em Canvas (`canvasUtils.ts` tem `loadImage` com cache e `crossOrigin`, `processImages`; reutilize em vez de duplicar). Imagens de artista vêm do Spotify (`createSpotifyImage`), já que o Last.fm não fornece mais fotos de artista.
 - **`src/helpers/`** — helpers de domínio: `ServicesHelper`/`SpotifyHelper` seguem o padrão de classe com métodos `static`; `errors.helper.ts` (`AppError`, `ErrorKey`, `lastFmErrorKey`), `grid.helper.ts` (tamanho de grid é string: `"5"` = 5x5 ou `"2x6"` = colunas x linhas), `retry.helper.ts` (`withRetry` para 5xx).
 - **Erros** — lance `AppError(key)`; a UI traduz com `t(\`errors.${getErrorKey(error)}\`)` e mostra via `react-toastify`. Novas chaves de erro precisam entrar em `ErrorKey` e nos três locales.
@@ -80,6 +81,7 @@ i18next com `pt` (padrão/fallback), `en` e `es` em `src/i18n/locales/*.json`. T
 
 - Vitest + jsdom + Testing Library; setup em `tests/setup.ts` (mocka `src/config/env`, `matchMedia`, contexto de canvas, `Image`, `URL.createObjectURL`).
 - Testes unitários ficam em `__tests__/` ao lado do código; integração em `tests/integration/` (incluindo o handler `api/lastfm.ts`), com MSW (`tests/mocks/handlers.ts` intercepta `/api/lastfm` por `method`).
+- Ponta a ponta em `tests/e2e/` com Playwright (`npm run test:e2e`, config em `config/playwright.config.ts`): roda contra o build de produção com Last.fm e Spotify simulados (`fixtures/lastfm.ts`). Testes `@smoke`/`@deployed` rodam também contra cada deploy da Vercel (workflow `E2E`), com as APIs de verdade.
 - Mudanças em `services/`, `utils/`, `helpers/` ou `hooks/` devem vir com teste quando o arquivo já tem cobertura.
 
 ## Convenções

@@ -19,16 +19,16 @@ test.describe("Navegação", () => {
     await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toHaveText(
       "Como usar o semaninha",
     );
-    await expect(page).toHaveTitle(getPageMeta("/how-to-use").title);
-    await expect(canonical(page)).toHaveAttribute("href", getCanonicalUrl("/how-to-use"));
+    await expect(page).toHaveTitle(getPageMeta("/how-to-use", "pt").title);
+    await expect(canonical(page)).toHaveAttribute("href", getCanonicalUrl("/how-to-use", "pt"));
 
     await page.getByRole("contentinfo").getByRole("link", { name: "Apoie o semaninha" }).click();
     await expect(page).toHaveURL(/\/support$/);
-    await expect(page).toHaveTitle(getPageMeta("/support").title);
+    await expect(page).toHaveTitle(getPageMeta("/support", "pt").title);
 
     await page.getByRole("link", { name: "SEMANINHA.NET" }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page).toHaveTitle(getPageMeta("/").title);
+    await expect(page).toHaveTitle(getPageMeta("/", "pt").title);
   });
 
   test("rota desconhecida mostra a home", async ({ page }) => {
@@ -38,20 +38,7 @@ test.describe("Navegação", () => {
     await expect(page.getByLabel("Nome do usuário")).toBeVisible();
   });
 
-  test("mantém a língua escolhida depois de recarregar", async ({ page }) => {
-    await seedStorage(page);
-    await page.goto("/");
-
-    await page.getByRole("button", { name: "Switch to English" }).click();
-    await expect(page.getByLabel("Username")).toBeVisible();
-
-    await page.reload();
-
-    await expect(page.getByLabel("Username")).toBeVisible();
-  });
-
   test("mostra o aviso do Wrapped uma vez e não volta depois de fechado", async ({ page }) => {
-    await seedStorage(page, { announcementSeen: false });
     await page.goto("/");
 
     const notice = page.getByRole("complementary");

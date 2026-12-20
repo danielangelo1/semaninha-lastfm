@@ -14,6 +14,7 @@ export const USERS = {
 const ALBUM_COUNT: Record<string, number> = { [USERS.active]: 120, [USERS.sparse]: 4 };
 
 const LASTFM_IMAGE_HOST = "lastfm.freetls.fastly.net";
+const SPOTIFY_IMAGE_HOST = "i.scdn.co";
 
 // 1x1 PNG, served for every cover/avatar so the canvas can draw without the network
 const PIXEL_PNG = Buffer.from(
@@ -87,15 +88,19 @@ export interface LastFmMock {
   calls: URLSearchParams[];
   /** Makes the next `times` calls to a method answer HTTP 500 */
   failNext: (method: string, times?: number) => void;
+  /** Artists the page searched for on Spotify */
+  spotifySearches: string[];
 }
 
 /**
  * Stands in for the /api/lastfm proxy and keeps the page off the network:
- * cover images are served locally; analytics, ads, fonts and Spotify are blocked.
+ * covers, artist photos and the Spotify API are served locally; analytics, ads
+ * and fonts are blocked.
  */
 export const mockLastFm = async (page: Page): Promise<LastFmMock> => {
   const calls: URLSearchParams[] = [];
   const failures = new Map<string, number>();
+  const spotifySearches: string[] = [];
 
   await page.route("**/api/lastfm**", async (route: Route) => {
     const params = new URL(route.request().url()).searchParams;
@@ -119,9 +124,24 @@ export const mockLastFm = async (page: Page): Promise<LastFmMock> => {
     return route.fulfill({ json: build(user, Number(params.get("limit") ?? 50)) });
   });
 
-  await page.route(/^https?:\/\/(?!localhost)/, (route) => {
-    const { hostname } = new URL(route.request().url());
-    if (hostname === LASTFM_IMAGE_HOST) {
+  await page.route("**/api/spotify-token", (route) =>
+    route.fulfill({ json: { access_token: "e2e-token", expires_in: 1800 } }),
+  );
+
+  await page.route(/^https?:\/\/(?!localhost)/, async (route) => {
+    const { hostname, searchParams } = new URL(route.request().url());
+    if (hostname === "api.spotify.com") {
+      const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" };
+      if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+      if ((await route.request().headerValue("authorization")) !== "Bearer e2e-token") {
+        return route.fulfill({ status: 401, headers: cors, json: {} });
+      }
+      const name = searchParams.get("q") ?? "";
+      spotifySearches.push(name);
+      const images = [{ url: `https://${SPOTIFY_IMAGE_HOST}/image/photo` }];
+      return route.fulfill({ headers: cors, json: { artists: { items: [{ id: "1", name, images }] } } });
+    }
+    if (hostname === LASTFM_IMAGE_HOST || hostname === SPOTIFY_IMAGE_HOST) {
       return route.fulfill({
         body: PIXEL_PNG,
         contentType: "image/png",
@@ -133,23 +153,14 @@ export const mockLastFm = async (page: Page): Promise<LastFmMock> => {
 
   return {
     calls,
+    spotifySearches,
     failNext: (method, times = 1) => failures.set(method, times),
   };
 };
 
-/** Starts the page in Portuguese, without the Wrapped popup in the way */
-export const seedStorage = async (
-  page: Page,
-  { language = "pt", announcementSeen = true }: { language?: "pt" | "en"; announcementSeen?: boolean } = {},
-): Promise<void> => {
-  await page.addInitScript(
-    ({ language, announcementSeen, announcementKey }) => {
-      // Only on the first load of the test, so a reload keeps what the page saved
-      if (sessionStorage.getItem("e2e-seeded")) return;
-      sessionStorage.setItem("e2e-seeded", "1");
-      localStorage.setItem("i18nextLng", language);
-      if (announcementSeen) localStorage.setItem(announcementKey, "true");
-    },
-    { language, announcementSeen, announcementKey: WRAPPED_ANNOUNCEMENT_KEY },
-  );
+/** Starts the page without the Wrapped popup in the way */
+export const seedStorage = async (page: Page): Promise<void> => {
+  await page.addInitScript((announcementKey) => {
+    localStorage.setItem(announcementKey, "true");
+  }, WRAPPED_ANNOUNCEMENT_KEY);
 };

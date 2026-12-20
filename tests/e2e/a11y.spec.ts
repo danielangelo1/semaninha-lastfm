@@ -4,7 +4,8 @@ import { PAGE_META } from "../../src/constants/seo";
 import { mockLastFm, seedStorage } from "./fixtures/lastfm";
 
 test.describe("Acessibilidade", () => {
-  for (const { path } of PAGE_META) {
+  // The layout is the same in every language, so the others only need the home
+  for (const path of [...PAGE_META.map((page) => page.path), "/en", "/es"]) {
     test(`${path} não tem problemas sérios de acessibilidade`, async ({ page }) => {
       await mockLastFm(page);
       await seedStorage(page);

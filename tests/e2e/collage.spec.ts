@@ -45,6 +45,18 @@ test.describe("Gerador de colagens", () => {
     expect(request?.get("limit")).toBe("12");
   });
 
+  test("gera a colagem de artistas com as fotos do Spotify", async ({ page }) => {
+    const lastfm = await mockLastFm(page);
+    await page.goto("/");
+
+    await page.getByLabel("Tipo").selectOption({ label: "Artistas" });
+    await fillForm(page, USERS.active, "3");
+
+    await expect(collage(page)).toBeVisible();
+    expect(await naturalSize(page)).toEqual([1300, 1300]);
+    expect(lastfm.spotifySearches).toHaveLength(9);
+  });
+
   test("avisa quando o usuário não existe no Last.fm", async ({ page }) => {
     await mockLastFm(page);
     await page.goto("/");
