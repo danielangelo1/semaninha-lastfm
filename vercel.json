@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/" }],
+  "rewrites": [{ "source": "/((?!assets/|\\.well-known/|.*\\.[^/]+$).*)", "destination": "/" }],
   "headers": [
     {
       "source": "/(.*)",
@@ -27,7 +27,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://lastfm.freetls.fastly.net https://*.freetls.fastly.net https://i.scdn.co https://*.scdn.co https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.spotify.com https://accounts.spotify.com https://musicbrainz.org https://*.sentry.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pagead2.googlesyndication.com; frame-src https://pagead2.googlesyndication.com; object-src 'none'; base-uri 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.googlesyndication.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://lastfm.freetls.fastly.net https://*.freetls.fastly.net https://i.scdn.co https://*.scdn.co https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://*.google.com.br https://*.google.pt https://*.google.com.ar https://*.google.es https://*.google.com.mx https://*.googlesyndication.com https://*.g.doubleclick.net https://*.adtrafficquality.google; connect-src 'self' https://api.spotify.com https://accounts.spotify.com https://musicbrainz.org https://*.sentry.io https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://*.google.com.br https://*.google.pt https://*.google.com.ar https://*.google.es https://*.google.com.mx https://*.googlesyndication.com https://*.g.doubleclick.net https://*.adtrafficquality.google; frame-src https://*.googletagmanager.com https://www.google.com https://*.googlesyndication.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; object-src 'none'; base-uri 'self'"
         }
       ]
     }

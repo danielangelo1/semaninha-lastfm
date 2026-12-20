@@ -1,5 +1,5 @@
 // Runs after both Vite builds: writes one HTML file per page, with its content
-// and metadata already in place, plus the sitemap. See src/entry-server.tsx.
+// and metadata already in place, plus the sitemap and llms.txt. See src/entry-server.tsx.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -125,6 +125,19 @@ const buildSitemap = (pageUrls) => {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 };
 
+// Site summary for AI agents (https://llmstxt.org): the same pages as the sitemap, in Markdown
+const buildLlmsTxt = () => {
+  const sections = LANGUAGES.map((language) => {
+    const links = PAGE_META.map(({ path }) => {
+      const { title, description } = getPageMeta(path, language.code);
+      return `- [${title}](${getCanonicalUrl(path, language.code)}): ${description}`;
+    });
+    return `## ${language.name}\n\n${links.join("\n")}\n`;
+  });
+
+  return `# Semaninha\n\n> ${getPageMeta("/", "en").description}\n\n${sections.join("\n")}`;
+};
+
 const template = await readFile(join(distDir, "index.html"), "utf8");
 
 const pageUrls = [];
@@ -143,7 +156,8 @@ for (const language of LANGUAGES) {
 }
 
 await writeFile(join(distDir, "sitemap.xml"), buildSitemap(pageUrls));
+await writeFile(join(distDir, "llms.txt"), buildLlmsTxt());
 await rm(serverDir, { recursive: true, force: true });
 // The manifest was only needed here; don't deploy it
 await rm(join(distDir, ".vite"), { recursive: true, force: true });
-console.log(`sitemap.xml written for ${SITE_URL}`);
+console.log(`sitemap.xml and llms.txt written for ${SITE_URL}`);
