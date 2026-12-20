@@ -3,6 +3,49 @@
   src: url("./assets/FiraSans-Italic.ttf") format("truetype");
 }
 
+/* System fonts resized to Poppins' measurements. They show while Poppins loads,
+   so lines break in the same places and the page doesn't move when it arrives.
+   Arial covers Windows, macOS and iOS; Roboto covers Android. */
+@font-face {
+  font-family: "Poppins Arial";
+  font-weight: 400 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 113.0%;
+  ascent-override: 92.9%;
+  descent-override: 31.0%;
+  line-gap-override: 8.8%;
+}
+
+@font-face {
+  font-family: "Poppins Arial";
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 106.7%;
+  ascent-override: 98.4%;
+  descent-override: 32.8%;
+  line-gap-override: 9.4%;
+}
+
+@font-face {
+  font-family: "Poppins Roboto";
+  font-weight: 400 500;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 113.0%;
+  ascent-override: 92.9%;
+  descent-override: 31.0%;
+  line-gap-override: 8.8%;
+}
+
+@font-face {
+  font-family: "Poppins Roboto";
+  font-weight: 600 700;
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  size-adjust: 113.5%;
+  ascent-override: 92.5%;
+  descent-override: 30.8%;
+  line-gap-override: 8.8%;
+}
+
 /* CSS RESET */
 * {
   margin: 0;
@@ -12,6 +55,7 @@
 
 /* CSS Variables for better theming */
 :root {
+  --font-sans: "Poppins", "Poppins Arial", "Poppins Roboto", sans-serif;
   --primary-color: #1a1a1a;
   --background-color: #f7f7f7;
   --text-color: #333333;
@@ -26,7 +70,7 @@ body {
   text-rendering: optimizeLegibility;
   font-feature-settings: "cv11", "salt", "ss01", "ss03", "cv01", "cv02", "cv03",
     "cv04", "cv05", "cv06", "cv09", "cv10";
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: var(--font-sans);
   margin: 0 auto;
   padding: 20px;
   max-width: 960px;

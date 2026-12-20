@@ -7,7 +7,7 @@
   padding: 4px 6px;
   border-radius: 4px;
   color: #c3000d;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.8rem;
   text-decoration: none;

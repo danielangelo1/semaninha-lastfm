@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import Canvas from "../Canvas";
+import { createAlbumImage } from "../../../utils/generateCanvas";
 import { AlbumApiResponse } from "../../../types/apiResponse";
 import { UserRequest } from "../../../types/userRequest";
 
@@ -40,6 +41,22 @@ describe("Canvas Component", () => {
 
     // Should show loading spinner initially
     expect(screen.getByLabelText("canvas.loading")).toBeInTheDocument();
+  });
+
+  it("reserves the collage's space while the data is still being fetched", () => {
+    const { container } = render(
+      <Canvas data={null} userInput={{ ...mockUserInput, limit: "2x6" }} />,
+    );
+
+    expect(container.firstElementChild).toHaveStyle({ aspectRatio: "433 / 1300", maxWidth: "433px" });
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("gives the space back when the collage can't be drawn", async () => {
+    vi.mocked(createAlbumImage).mockRejectedValueOnce(new Error("draw failed"));
+    const { container } = render(<Canvas data={mockAlbumData} userInput={mockUserInput} />);
+
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
   });
 
   it("renders image after loading", async () => {

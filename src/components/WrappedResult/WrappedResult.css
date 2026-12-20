@@ -44,7 +44,7 @@
   border-radius: 999px;
   background: transparent;
   color: #1a1a1a;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
