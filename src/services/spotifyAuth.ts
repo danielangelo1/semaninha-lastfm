@@ -1,5 +1,4 @@
 import { API_CONFIG } from "../constants";
-import { env } from "../config/env";
 
 let spotifyToken: string | null = null;
 let tokenExpirationTime: number | null = null;
@@ -8,16 +7,11 @@ let pendingRequest: Promise<string> | null = null;
 const requestToken = async (): Promise<string> => {
   const currentTime = Date.now();
 
-  const response = await fetch("https://accounts.spotify.com/api/token", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-      Authorization: `Basic ${btoa(
-        `${env.VITE_SPOTIFY_CLIENT_ID}:${env.VITE_SPOTIFY_CLIENT_SECRET}`,
-      )}`,
-    },
-    body: "grant_type=client_credentials",
-  });
+  // The client secret stays on the server (see api/spotify-token.ts)
+  const response = await fetch("/api/spotify-token");
+  if (!response.ok) {
+    throw new Error(`Failed to get a Spotify token: ${response.status}`);
+  }
 
   const data = await response.json();
   spotifyToken = data.access_token;
