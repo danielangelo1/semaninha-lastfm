@@ -51,9 +51,12 @@ A chamada à API do Last.fm passa por uma função serverless (`api/lastfm.ts`) 
 
 ```bash
 LASTFM_API_KEY=sua_api_key_do_lastfm
+# Para as fotos de artistas (api/spotify-token.ts)
+SPOTIFY_CLIENT_ID=seu_client_id_do_spotify
+SPOTIFY_CLIENT_SECRET=seu_client_secret_do_spotify
 ```
 
-Como essa variável só existe no lado do servidor, rodar `vite` sozinho não é suficiente — use a CLI da Vercel:
+Como essas variáveis só existem no lado do servidor, rodar `vite` sozinho não é suficiente — use a CLI da Vercel:
 
 ```bash
 npm install -g vercel
