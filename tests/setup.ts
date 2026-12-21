@@ -3,16 +3,12 @@ import { vi } from "vitest";
 
 // Mock environment variables for import.meta.env
 vi.stubEnv("VITE_SPOTIFY_URL", "https://api.spotify.com/v1");
-vi.stubEnv("VITE_SPOTIFY_CLIENT_ID", "test-client-id");
-vi.stubEnv("VITE_SPOTIFY_CLIENT_SECRET", "test-client-secret");
 vi.stubEnv("VITE_MUSICBRAINZ_URL", "https://musicbrainz.org/ws/2");
 
 // Mock validated env config
 vi.mock("../src/config/env", () => ({
   env: {
     VITE_SPOTIFY_URL: "https://api.spotify.com/v1",
-    VITE_SPOTIFY_CLIENT_ID: "test-client-id",
-    VITE_SPOTIFY_CLIENT_SECRET: "test-client-secret",
     VITE_MUSICBRAINZ_URL: "https://musicbrainz.org/ws/2",
   },
 }));

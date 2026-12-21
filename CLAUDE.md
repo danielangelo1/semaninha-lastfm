@@ -23,7 +23,7 @@ O CI (`.github/workflows/ci.yml` e `test.yml`) roda lint, type-check, build, `te
 
 - `LASTFM_API_KEY` é **só de servidor** (sem prefixo `VITE_`), lida em `api/lastfm.ts`. O cliente chama `/api/lastfm` (mesma origem), então `npm run dev` sozinho não busca dados do Last.fm — use `vercel dev`.
 - Variáveis `VITE_*` são validadas com Zod em `src/config/env.ts`, lendo cada chave via `import.meta.env.CHAVE` explícito. **Não** passe o objeto `import.meta.env` inteiro: o Vite inlinaria toda var `VITE_` do `.env` no bundle.
-- O Spotify ainda é chamado direto do browser (`src/services/spotifyAuth.ts` com `VITE_SPOTIFY_CLIENT_ID/SECRET`), ou seja, o secret vai no bundle. Mover para uma função em `api/` é o caminho desejado.
+- `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` também são **só de servidor**: `api/spotify-token.ts` emite um token temporário (em cache na CDN por 30 min, descontados do `expires_in`) e o browser usa esse token para chamar a API do Spotify direto.
 - Segredos só podem aparecer em `api/` ou `src/config/env.ts`; nunca hardcoded.
 
 ## Arquitetura
