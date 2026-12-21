@@ -1,17 +1,19 @@
 // Captions drawn over a collage tile: artist, album and plays in the top left,
-// over a dark fade so they read on any cover, sized from the tile and cut with
-// an ellipsis so a long name never spills onto the neighbouring tile.
-import { setFont, truncateText, type Ctx } from "./storyCanvas";
+// in Fira Sans Italic over a dark fade so they read on any cover, sized from
+// the tile and cut with an ellipsis so a long name never spills onto the
+// neighbouring tile.
+import { truncateText, type Ctx } from "./storyCanvas";
 
-export interface CaptionLine {
-  text: string;
-  /** Poppins weight */
-  weight: 400 | 500 | 600;
-  /** Size relative to the caption's base font size */
-  scale?: number;
-  /** Drawn a bit dimmer than the main lines */
-  muted?: boolean;
-}
+const CAPTION_FONT = '"Fira Sans"';
+
+/** The canvas only draws fonts that finished loading */
+export const ensureCaptionFont = async (): Promise<void> => {
+  try {
+    await document.fonts.load(`32px ${CAPTION_FONT}`);
+  } catch {
+    // Falls back to the browser's default font
+  }
+};
 
 /** Base font size, padding and line height for a tile of the given size */
 export const getCaptionMetrics = (tileSize: number) => {
@@ -25,7 +27,7 @@ export const getCaptionMetrics = (tileSize: number) => {
 
 export const drawTileCaption = (
   ctx: Ctx,
-  lines: CaptionLine[],
+  lines: string[],
   x: number,
   y: number,
   tileSize: number,
@@ -33,8 +35,7 @@ export const drawTileCaption = (
   if (!lines.length) return;
 
   const { fontSize, padding, lineHeight } = getCaptionMetrics(tileSize);
-  const lineHeights = lines.map(({ scale = 1 }) => Math.round(lineHeight * scale));
-  const textHeight = lineHeights.reduce((sum, height) => sum + height, 0);
+  const textHeight = lines.length * lineHeight;
   const maxWidth = tileSize - padding * 2;
 
   ctx.save();
@@ -53,16 +54,17 @@ export const drawTileCaption = (
 
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
-  ctx.shadowColor = "rgba(0, 0, 0, 0.6)";
-  ctx.shadowBlur = fontSize * 0.25;
-  ctx.shadowOffsetY = Math.max(1, Math.round(fontSize * 0.06));
+  ctx.font = `${fontSize}px ${CAPTION_FONT}`;
+  ctx.fillStyle = "#ffffff";
+  // Hard drop shadow, as the collage always had, scaled with the text
+  const shadowOffset = Math.max(1, Math.round(fontSize * 0.07));
+  ctx.shadowColor = "#2b2b2b";
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetX = shadowOffset;
+  ctx.shadowOffsetY = shadowOffset;
 
-  let lineY = y + padding;
-  lines.forEach(({ text, weight, scale = 1, muted }, index) => {
-    setFont(ctx, weight, Math.round(fontSize * scale));
-    ctx.fillStyle = muted ? "rgba(255, 255, 255, 0.85)" : "#ffffff";
-    ctx.fillText(truncateText(ctx, text, maxWidth), x + padding, lineY);
-    lineY += lineHeights[index];
+  lines.forEach((text, index) => {
+    ctx.fillText(truncateText(ctx, text, maxWidth), x + padding, y + padding + index * lineHeight);
   });
 
   ctx.restore();

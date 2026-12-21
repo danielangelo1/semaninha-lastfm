@@ -2,8 +2,7 @@ import { getArtistImage } from "../services/SpotifyService";
 import { AlbumApiResponse, ArtistApiResponse, TrackApiResponse } from "../types/apiResponse";
 import { UserRequest } from "../types/userRequest";
 import { processImages } from "./canvasUtils";
-import { ensureFonts } from "./storyCanvas";
-import { CaptionLine, drawTileCaption } from "./tileCaption";
+import { drawTileCaption, ensureCaptionFont } from "./tileCaption";
 
 /** Size of Last.fm's "extralarge" image, the one the API lists */
 const LASTFM_IMAGE_SIZE = 300;
@@ -20,18 +19,10 @@ export const getCaptionLines = (
   userInput: UserRequest,
   names: string[],
   playcount: string | number,
-): CaptionLine[] => {
-  const lines: CaptionLine[] = [];
-  if (userInput.showAlbum) {
-    const [first, ...rest] = names;
-    lines.push({ text: first, weight: 600 });
-    rest.forEach((text) => lines.push({ text, weight: 400 }));
-  }
-  if (userInput.showPlays) {
-    lines.push({ text: `Plays: ${playcount}`, weight: 500, scale: 0.85, muted: true });
-  }
-  return lines;
-};
+): string[] => [
+  ...(userInput.showAlbum ? names : []),
+  ...(userInput.showPlays ? [`Plays: ${playcount}`] : []),
+];
 
 export const createSpotifyImage = async (
   data: ArtistApiResponse,
@@ -43,7 +34,7 @@ export const createSpotifyImage = async (
         getArtistImage(artist.name).then((res) => res?.url ?? ""),
       ),
     ),
-    ensureFonts(),
+    ensureCaptionFont(),
   ]);
 
   return processImages(
@@ -65,7 +56,7 @@ export const createAlbumImage = async (
   data: AlbumApiResponse,
   userInput: UserRequest,
 ) => {
-  await ensureFonts();
+  await ensureCaptionFont();
   return processImages(
     data.topalbums.album,
     userInput,
@@ -85,7 +76,7 @@ export const createTrackImage = async (
   data: TrackApiResponse,
   userInput: UserRequest,
 ) => {
-  await ensureFonts();
+  await ensureCaptionFont();
   return processImages(
     data.toptracks.track,
     userInput,

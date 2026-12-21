@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./assets/FiraSans-Italic.ttf") format("truetype");
+}
+
 /* System fonts resized to Poppins' measurements. They show while Poppins loads,
    so lines break in the same places and the page doesn't move when it arrives.
    Arial covers Windows, macOS and iOS; Roboto covers Android. */

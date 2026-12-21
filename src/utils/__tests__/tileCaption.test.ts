@@ -28,21 +28,27 @@ describe("drawTileCaption", () => {
   it("cuts long names with an ellipsis so they stay inside the tile", () => {
     const ctx = createContext();
     const name = "Black Panther: The Album Music From And Inspired By";
-    drawTileCaption(ctx, [{ text: name, weight: 600 }], 300, 0, 300);
+    drawTileCaption(ctx, [name], 300, 0, 300);
 
     const { padding } = getCaptionMetrics(300);
     const [[text, x]] = vi.mocked(ctx.fillText).mock.calls;
     expect(text).toMatch(/…$/);
     expect(x).toBe(300 + padding);
-    expect(ctx.measureText(text as string).width).toBeLessThanOrEqual(300 - padding * 2);
+    expect(ctx.measureText(text as string).width).toBeLessThanOrEqual(
+      300 - padding * 2,
+    );
     expect(ctx.rect).toHaveBeenCalledWith(300, 0, 300, 300);
     expect(ctx.clip).toHaveBeenCalled();
   });
 
   it("keeps short names whole and draws nothing without lines", () => {
     const ctx = createContext();
-    drawTileCaption(ctx, [{ text: "BK", weight: 600 }], 0, 0, 300);
-    expect(ctx.fillText).toHaveBeenCalledWith("BK", expect.any(Number), expect.any(Number));
+    drawTileCaption(ctx, ["BK"], 0, 0, 300);
+    expect(ctx.fillText).toHaveBeenCalledWith(
+      "BK",
+      expect.any(Number),
+      expect.any(Number),
+    );
 
     const empty = createContext();
     drawTileCaption(empty, [], 0, 0, 300);
@@ -53,10 +59,14 @@ describe("drawTileCaption", () => {
 describe("getCaptionLines", () => {
   it("follows the names and plays options", () => {
     const names = ["Kendrick Lamar", "DAMN."];
-    expect(getCaptionLines({ user: "", period: "", limit: "5" }, names, 10)).toEqual([]);
     expect(
-      getCaptionLines({ user: "", period: "", limit: "5", showAlbum: true, showPlays: true }, names, 10).map(
-        ({ text }) => text,
+      getCaptionLines({ user: "", period: "", limit: "5" }, names, 10),
+    ).toEqual([]);
+    expect(
+      getCaptionLines(
+        { user: "", period: "", limit: "5", showAlbum: true, showPlays: true },
+        names,
+        10,
       ),
     ).toEqual(["Kendrick Lamar", "DAMN.", "Plays: 10"]);
   });
@@ -67,7 +77,9 @@ describe("getLastFmImageForTile", () => {
 
   it("asks for the 600px cover only when the tile is bigger than 300px", () => {
     expect(getLastFmImageForTile(url, 300)).toBe(url);
-    expect(getLastFmImageForTile(url, 650)).toBe("https://lastfm.freetls.fastly.net/i/u/600x600/abc.png");
+    expect(getLastFmImageForTile(url, 650)).toBe(
+      "https://lastfm.freetls.fastly.net/i/u/600x600/abc.png",
+    );
     expect(getLastFmImageForTile("", 650)).toBe("");
   });
 });
