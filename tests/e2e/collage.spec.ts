@@ -40,7 +40,7 @@ test.describe("Gerador de colagens", () => {
     await fillForm(page, USERS.active, "2x6");
 
     await expect(collage(page)).toBeVisible();
-    expect(await naturalSize(page)).toEqual([433, 1300]);
+    expect(await naturalSize(page)).toEqual([600, 1800]);
     const request = lastfm.calls.find((params) => params.get("method") === "user.gettopalbums");
     expect(request?.get("limit")).toBe("12");
   });
