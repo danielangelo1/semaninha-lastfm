@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import LanguageSuggestion from "../components/LanguageSuggestion/LanguageSuggestion";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";

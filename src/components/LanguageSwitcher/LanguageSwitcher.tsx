@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { useLanguage } from "../../hooks/useLanguage";
 import { LANGUAGES, localizePath } from "../../i18n/languages";
 import { saveLanguage } from "../../i18n/preference";

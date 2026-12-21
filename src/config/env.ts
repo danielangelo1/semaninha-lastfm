@@ -2,10 +2,6 @@ import { z } from "zod";
 
 const envSchema = z.object({
   VITE_SPOTIFY_URL: z.string().optional().default("https://api.spotify.com/v1"),
-  VITE_MUSICBRAINZ_URL: z
-    .string()
-    .optional()
-    .default("https://musicbrainz.org/ws/2"),
 });
 
 type Env = z.infer<typeof envSchema>;
@@ -21,7 +17,6 @@ function validateEnv(): Env {
   // means only vars this file actually names can ever be inlined.
   const rawEnv = {
     VITE_SPOTIFY_URL: import.meta.env.VITE_SPOTIFY_URL,
-    VITE_MUSICBRAINZ_URL: import.meta.env.VITE_MUSICBRAINZ_URL,
   };
 
   const result = envSchema.safeParse(rawEnv);
