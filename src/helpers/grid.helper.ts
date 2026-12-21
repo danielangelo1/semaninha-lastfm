@@ -16,15 +16,26 @@ export const getGridItemCount = (size: string): number => {
   return columns * rows;
 };
 
-/** Square tiles sized so the longest side of the grid matches the canvas size */
+/**
+ * Square tiles sized so the longest side of the grid matches the canvas size,
+ * but never smaller than the cover art (MIN_TILE_SIZE): big grids get a bigger
+ * image instead of shrinking every cover and caption. displayWidth/Height is the
+ * size it is shown at on the page, which stays within the canvas size.
+ */
 export const getGridDimensions = (size: string) => {
   const { columns, rows } = parseGridSize(size);
-  const tileSize = CANVAS_CONFIG.WIDTH / Math.max(columns, rows);
+  const longestSide = Math.max(columns, rows);
+  const tileSize = Math.max(CANVAS_CONFIG.WIDTH / longestSide, CANVAS_CONFIG.MIN_TILE_SIZE);
+  const width = Math.round(columns * tileSize);
+  const height = Math.round(rows * tileSize);
+  const displayScale = Math.min(1, CANVAS_CONFIG.WIDTH / Math.max(width, height));
   return {
     columns,
     rows,
     tileSize,
-    width: Math.round(columns * tileSize),
-    height: Math.round(rows * tileSize),
+    width,
+    height,
+    displayWidth: Math.round(width * displayScale),
+    displayHeight: Math.round(height * displayScale),
   };
 };

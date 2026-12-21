@@ -3,7 +3,11 @@ export const CANVAS_CONFIG = {
   WIDTH: 1300,
   HEIGHT: 1300,
   BACKGROUND_COLOR: '#f5f5f5',
-  IMAGE_FORMAT: 'image/png',
+  // Tiles never drop below the size of the cover art, so big grids keep their detail
+  MIN_TILE_SIZE: 300,
+  // Big grids reach 3000px: a PNG of that many photos would weigh 10-20 MB
+  IMAGE_FORMAT: 'image/jpeg',
+  IMAGE_QUALITY: 0.92,
 } as const;
 
 // Grid Configuration

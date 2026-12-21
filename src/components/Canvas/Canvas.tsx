@@ -79,13 +79,13 @@ const ImageRenderer = ({
   const imageSrc = isDrawn ? drawing.imageSrc : null;
   if (isDrawn && !imageSrc) return null;
 
-  const { width, height } = getGridDimensions(userInput.limit);
+  const { displayWidth, displayHeight } = getGridDimensions(userInput.limit);
 
   // Takes the collage's exact space from the click on, so nothing below moves when it arrives
   return (
     <div
       className={`canvas-slot${imageSrc ? "" : " canvas-slot-empty"}`}
-      style={{ maxWidth: width, aspectRatio: `${width} / ${height}` }}
+      style={{ maxWidth: displayWidth, aspectRatio: `${displayWidth} / ${displayHeight}` }}
     >
       {data && !imageSrc && (
         <div

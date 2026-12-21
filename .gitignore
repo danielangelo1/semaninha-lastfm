@@ -33,3 +33,4 @@ test-results
 
 # Vercel CLI project link (created by `vercel dev` / `vercel link`)
 .vercel
+.env*

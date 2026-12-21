@@ -1,5 +1,4 @@
 import { UserRequest } from "../types/userRequest";
-import { setFont } from "./FontHandler";
 import { CANVAS_CONFIG, ERROR_MESSAGES } from "../constants";
 import { getGridDimensions } from "../helpers/grid.helper";
 import { AppError } from "../helpers/errors.helper";
@@ -65,29 +64,20 @@ export const drawImageOnCanvas = (
     });
 };
 
-export const drawTextOnCanvas = (
-  context: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  color = "white",
-) => {
-  context.fillStyle = color;
-  context.fillText(text, x, y);
-};
-
+/**
+ * Draws a collage: one square tile per item, in reading order. drawCaption runs
+ * once a tile's image is drawn, to write over it.
+ */
 export const processImages = async <T>(
   dataItems: T[],
   userInput: UserRequest,
-  getImageSrc: (item: T) => string,
-  drawExtraDetails: (
+  getImageSrc: (item: T, tileSize: number) => string,
+  drawCaption: (
     context: CanvasRenderingContext2D,
     item: T,
     x: number,
     y: number,
-    artistSize: number,
-    albumSize: number,
-    especialPlays: number,
+    tileSize: number,
   ) => void,
 ) => {
   const { columns, rows, tileSize, width, height } = getGridDimensions(
@@ -99,23 +89,19 @@ export const processImages = async <T>(
   }
 
   const { canvas, context } = createCanvasContext(width, height);
-  // Text is sized for the tile, which follows the longest side of the grid
-  const { artistSize, albumSize, especialPlays } = await setFont(
-    context,
-    Math.max(columns, rows),
-  );
+  // Covers and photos are usually bigger than the tile: scale them down smoothly
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = "high";
 
   const imagePromises = dataItems.map(async (item, index) => {
     const x = (index % columns) * tileSize;
     const y = Math.floor(index / columns) * tileSize;
-    const imgSrc = getImageSrc(item);
 
-    await drawImageOnCanvas(context, imgSrc, x, y, tileSize, tileSize);
-
-    drawExtraDetails(context, item, x, y, artistSize, albumSize, especialPlays);
+    await drawImageOnCanvas(context, getImageSrc(item, tileSize), x, y, tileSize, tileSize);
+    drawCaption(context, item, x, y, tileSize);
   });
 
   await Promise.all(imagePromises);
 
-  return canvas.toDataURL("image/png");
+  return canvas.toDataURL(CANVAS_CONFIG.IMAGE_FORMAT, CANVAS_CONFIG.IMAGE_QUALITY);
 };
