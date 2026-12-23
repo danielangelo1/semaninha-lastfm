@@ -164,17 +164,17 @@ export const PAGE_META: PageMeta[] = [
     pt: {
       title: 'Roast do seu gosto musical no Last.fm - Semaninha',
       description:
-        'Uma IA lê o que você ouviu no Last.fm este ano e zoa o seu gosto musical, numa imagem pronta para compartilhar.',
+        'Receba uma nota, um veredito e piadas sem dó sobre o que você anda ouvindo no Last.fm, numa imagem pronta para compartilhar.',
     },
     en: {
       title: 'Last.fm music taste roast - Semaninha',
       description:
-        'An AI reads what you played on Last.fm this year and roasts your music taste, in an image ready to share.',
+        "Get a grade, a verdict and merciless jokes about what you've been playing on Last.fm, in an image ready to share.",
     },
     es: {
       title: 'Roast de tu gusto musical en Last.fm - Semaninha',
       description:
-        'Una IA lee lo que escuchaste en Last.fm este año y se burla de tu gusto musical, en una imagen lista para compartir.',
+        'Recibe una nota, un veredicto y chistes sin piedad sobre lo que andas escuchando en Last.fm, en una imagen lista para compartir.',
     },
   },
   {

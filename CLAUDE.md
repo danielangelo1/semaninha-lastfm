@@ -25,7 +25,7 @@ O CI (`.github/workflows/ci.yml` e `test.yml`) roda lint, type-check, build, `te
 - `LASTFM_API_KEY` é **só de servidor** (sem prefixo `VITE_`), lida em `api/lastfm.ts`. O cliente chama `/api/lastfm` (mesma origem), então `npm run dev` sozinho não busca dados do Last.fm — use `vercel dev`.
 - Variáveis `VITE_*` são validadas com Zod em `src/config/env.ts`, lendo cada chave via `import.meta.env.CHAVE` explícito. **Não** passe o objeto `import.meta.env` inteiro: o Vite inlinaria toda var `VITE_` do `.env` no bundle.
 - `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` também são **só de servidor**: `api/spotify-token.ts` emite um token temporário (em cache na CDN por 30 min, descontados do `expires_in`) e o browser usa esse token para chamar a API do Spotify direto.
-- `ANTHROPIC_API_KEY` também é **só de servidor**: `api/roast.ts` (Roast do Lab) busca o ano no Last.fm e pede o texto ao Claude Haiku. A busca fica no servidor de propósito: se o cliente mandasse os dados, qualquer um usaria a chave com o prompt que quisesse. A resposta fica 24h na CDN por usuário e idioma, e parâmetros desconhecidos são recusados para não furar esse cache.
+- `ANTHROPIC_API_KEY` também é **só de servidor**: `api/roast.ts` (Roast do Lab) busca os mais ouvidos do período no Last.fm e pede o texto ao Claude Haiku. A busca fica no servidor de propósito: se o cliente mandasse os dados, qualquer um usaria a chave com o prompt que quisesse. A resposta fica 24h na CDN por usuário, período e idioma, e parâmetros desconhecidos são recusados para não furar esse cache.
 - Segredos só podem aparecer em `api/` ou `src/config/env.ts`; nunca hardcoded.
 
 ## Arquitetura

@@ -85,11 +85,14 @@ const responses: Record<string, (user: string, limit: number) => unknown> = {
 
 /** What the mocked api/roast.ts writes */
 export const ROAST = {
-  year: 2026,
-  headline: "Viúva oficial do Artista 1, com firma reconhecida",
-  roast:
-    "Você ouviu Artista 1 899 vezes este ano, o que já deixou de ser gosto e virou endereço residencial. O resto da lista parece ter entrado só para o algoritmo não chamar a polícia. Música 1 no repeat não é trilha sonora, é pedido de ajuda com refrão. Mas quem ama assim um artista só merece respeito, e talvez um segundo álbum.",
-  scrobbles: 12345,
+  verdict: "Estagiário de loja de disco que nunca vendeu um disco",
+  burns: [
+    { target: "Artista 1", joke: "Você tem a camiseta, o pôster e nenhum amigo que aguente ouvir a história do show de novo." },
+    { target: "Música 2", joke: "Toca no seu carro com a janela aberta, no estacionamento do mercado, para absolutamente ninguém." },
+    { target: "Álbum 3", joke: "O disco que você cita no primeiro encontro e que explica por que nunca teve o segundo." },
+  ],
+  closing: "Sua biblioteca inteira tem cheiro de incenso e boleto atrasado.",
+  score: 2.3,
   artists: ["Artista 1", "Artista 2", "Artista 3"],
 };
 

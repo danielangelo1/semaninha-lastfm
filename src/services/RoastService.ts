@@ -14,13 +14,13 @@ const ERROR_BY_STATUS: Record<number, ErrorKey> = {
  * The roast written by api/roast.ts. Not retried here: the function already
  * retries, and every call that reaches it can cost a model request.
  */
-export const fetchRoast = async ({ username, language }: RoastRequest): Promise<RoastData> => {
+export const fetchRoast = async ({ username, period, language }: RoastRequest): Promise<RoastData> => {
   try {
     const { data } = await axios.get("/api/roast", {
       // Last.fm ignores casing, so share one CDN copy between spellings
-      params: { user: username.toLowerCase(), lang: language },
+      params: { user: username.toLowerCase(), period, lang: language },
     });
-    return { username, ...roastResponseSchema.parse(data) };
+    return { username, period, ...roastResponseSchema.parse(data) };
   } catch (error) {
     const status = isAxiosError(error) ? error.response?.status : undefined;
     throw new AppError(

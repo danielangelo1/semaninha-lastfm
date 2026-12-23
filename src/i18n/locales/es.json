@@ -45,7 +45,7 @@
     "apiError": "Error en la solicitud",
     "userRequired": "El usuario es obligatorio",
     "periodRequired": "El período es obligatorio",
-    "notEnoughScrobbles": "Escuchaste muy poco este año, todavía no hay de qué burlarse",
+    "notEnoughScrobbles": "Escuchaste muy poco en este período, prueba con uno más largo",
     "roastFailed": "No pudimos escribir tu roast ahora, inténtalo de nuevo en un rato"
   },
   "errorBoundary": {
@@ -75,8 +75,8 @@
     "dataSize": "Tamaño del collage",
     "dataDisplay": "Si se deben mostrar el nombre del álbum/artista y el número de reproducciones",
     "noSharing": "Los datos del formulario (usuario, período, tamaño y preferencias de visualización) no se comparten con terceros más allá de la consulta a la API de Last.fm y del Roast, descrito abajo.",
-    "aiTitle": "Roast musical (IA)",
-    "aiText": "Solo cuando usas el Roast del Lab, enviamos a Anthropic, que opera la IA Claude, los artistas, canciones y álbumes que el usuario indicado más escuchó en el año, con el número de reproducciones. El nombre de usuario no se envía. El texto generado se guarda en caché hasta 24 horas.",
+    "aiTitle": "Roast musical",
+    "aiText": "Solo cuando usas el Roast del Lab, enviamos a Anthropic, que opera la IA Claude, los artistas, canciones y álbumes que el usuario indicado más escuchó en el período elegido, con el número de reproducciones. El nombre de usuario no se envía. El texto generado se guarda en caché hasta 24 horas.",
     "analyticsTitle": "Cookies y anuncios",
     "analyticsText": "Este sitio utiliza Google Analytics y Google AdSense, que pueden usar cookies para recopilar datos de navegación y mostrar anuncios. Estos servicios son operados por Google, siguen la política de privacidad propia de Google y no están bajo nuestro control.",
     "contact": "Para más información, escríbenos al correo:"
@@ -142,7 +142,7 @@
     "experiments": {
       "roast": {
         "title": "Roast musical",
-        "description": "Una IA lee lo que escuchaste este año y se burla de tu gusto sin piedad."
+        "description": "Una nota, un veredicto y tres golpes bajos sobre lo que andas escuchando."
       },
       "monthly": {
         "title": "Tu artista de cada mes",
@@ -252,15 +252,14 @@
   "roast": {
     "eyebrow": "Roast musical",
     "title": "Tu gusto musical, sin piedad",
-    "description": "Una IA lee todo lo que escuchaste este año y dice lo que tus amigos no se atreven.",
+    "description": "Elige un período y recibe una nota, un veredicto y las verdades que tus amigos no se atreven a decirte.",
     "submit": "Búrlate de mí",
-    "hint": "Es solo una broma. Lo que más escuchaste en el año se envía a la IA Claude, de Anthropic, sin tu nombre de usuario. El texto cambia una vez al día.",
     "loading": "Juzgando tus elecciones…",
     "success": "Tu roast está listo. Suerte.",
-    "altText": "Roast de {{user}}: {{headline}}. {{roast}}",
+    "altText": "Nota {{score}} para el gusto de {{user}}. {{verdict}}. {{burns}} {{closing}}",
     "canvas": {
-      "title": "Roast {{year}}",
-      "note": "Escrito por IA"
+      "title": "Roast",
+      "score": "Nota"
     }
   },
   "howToUse": {

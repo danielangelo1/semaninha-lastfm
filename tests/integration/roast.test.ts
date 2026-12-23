@@ -34,27 +34,35 @@ const call = async (query: Record<string, string>, method = "GET") => {
 };
 
 const charts = (plays: string) => (url: string) => {
-  const entry = { name: "Song", playcount: plays, artist: { "#text": "Artist 1" } };
+  const entry = { name: "Song", playcount: plays, artist: { name: "Artist 1" } };
   switch (new URL(url).searchParams.get("method")) {
-    case "user.getweeklyartistchart":
+    case "user.gettopartists":
       return Response.json({
-        weeklyartistchart: { artist: [1, 2, 3, 4].map((i) => ({ name: `Artist ${i}`, playcount: plays })) },
+        topartists: {
+          artist: [1, 2, 3, 4].map((i) => ({ name: `Artist ${i}`, playcount: plays })),
+          "@attr": { total: "4" },
+        },
       });
-    case "user.getweeklytrackchart":
-      return Response.json({ weeklytrackchart: { track: [entry] } });
+    case "user.gettoptracks":
+      return Response.json({ toptracks: { track: [entry, entry] } });
     default:
-      return Response.json({ weeklyalbumchart: { album: [entry] } });
+      return Response.json({ topalbums: { album: [entry] } });
   }
 };
 
-const QUERY = { user: "someone-real", lang: "pt" };
-const ROAST = { headline: "Title", roast: "Text" };
+const QUERY = { user: "someone-real", period: "3month", lang: "pt" };
+const ROAST = {
+  verdict: "Verdict",
+  burns: [1, 2, 3].map((i) => ({ target: `Artist ${i}`, joke: "Joke" })),
+  closing: "Closing",
+  score: 2.3,
+};
 
 describe("api/roast", () => {
   const fetchMock = vi.fn();
 
   beforeEach(() => {
-    vi.useFakeTimers({ now: new Date("2026-12-23T12:00:00Z"), shouldAdvanceTime: true, advanceTimeDelta: 500 });
+    vi.useFakeTimers({ shouldAdvanceTime: true, advanceTimeDelta: 500 });
     vi.stubGlobal("fetch", fetchMock);
     vi.stubEnv("LASTFM_API_KEY", "lastfm-secret");
     vi.stubEnv("ANTHROPIC_API_KEY", "anthropic-secret");
@@ -76,8 +84,6 @@ describe("api/roast", () => {
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({
       ...ROAST,
-      year: 2026,
-      scrobbles: 400,
       artists: ["Artist 1", "Artist 2", "Artist 3"],
     });
     expect(res.headers["Cache-Control"]).toBe("public, max-age=0, s-maxage=86400");
@@ -93,24 +99,31 @@ describe("api/roast", () => {
     expect(JSON.stringify(request)).not.toContain(QUERY.user);
   });
 
-  it.each([
-    ["2026-12-23T12:00:00Z", "2026-01-01T00:00:00Z", "2026-12-23T12:00:00Z"],
-    ["2027-01-05T12:00:00Z", "2026-01-01T00:00:00Z", "2027-01-01T00:00:00Z"],
-    ["2027-02-02T12:00:00Z", "2027-01-01T00:00:00Z", "2027-02-02T12:00:00Z"],
-  ])("on %s asks for %s until %s", async (now, from, to) => {
-    vi.setSystemTime(new Date(now));
-
+  it("asks Last.fm for the chosen period and gives the model exact facts about it", async () => {
     await call(QUERY);
 
-    const params = new URL(fetchMock.mock.calls[0][0]).searchParams;
-    expect(Number(params.get("from"))).toBe(Date.parse(from) / 1000);
-    expect(Math.abs(Number(params.get("to")) - Date.parse(to) / 1000)).toBeLessThan(5);
+    for (const [url] of fetchMock.mock.calls) {
+      expect(new URL(url).searchParams.get("period")).toBe("3month");
+    }
+    const { content } = parse.mock.calls[0][0].messages[0];
+    expect(content).toContain("the last 3 months");
+    expect(content).toContain(
+      '"facts":{"scrobbles":400,"distinctArtists":4,"topArtistShare":"25%","artistsWithSeveralTopTracks":{"Artist 1":2}}',
+    );
+  });
+
+  it("keeps the answer within what the image can show", async () => {
+    const burns = [...ROAST.burns, { target: "Artist 4", joke: "Joke" }];
+    parse.mockResolvedValue({ stop_reason: "end_turn", parsed_output: { ...ROAST, burns, score: 12.34 } });
+
+    expect((await call(QUERY)).body).toMatchObject({ burns: ROAST.burns, score: 10 });
   });
 
   it.each([
-    ["no user", { lang: "pt" }],
-    ["an invalid user", { user: "a b&c", lang: "pt" }],
-    ["an unknown language", { user: "rj", lang: "constructor" }],
+    ["no user", { period: "7day", lang: "pt" }],
+    ["an invalid user", { ...QUERY, user: "a b&c" }],
+    ["an unknown language", { ...QUERY, lang: "constructor" }],
+    ["an unknown period", { ...QUERY, period: "2week" }],
     ["a param that would dodge the cache", { ...QUERY, x: "1" }],
   ])("refuses %s without calling anyone", async (_, query) => {
     const res = await call(query as Record<string, string>);

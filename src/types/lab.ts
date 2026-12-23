@@ -101,17 +101,20 @@ export interface ForgottenCanvasLabels {
 
 export interface RoastRequest {
   username: string;
-  /** The model writes in this language */
+  period: string;
+  /** The roast is written in this language */
   language: Language;
 }
 
 export interface RoastData extends z.infer<typeof roastResponseSchema> {
   username: string;
+  period: string;
 }
 
 export interface RoastCanvasLabels {
   title: string;
-  /** Says the text was written by AI */
-  note: string;
+  /** Above the grade */
+  score: string;
+  period: string;
   cta: string;
 }

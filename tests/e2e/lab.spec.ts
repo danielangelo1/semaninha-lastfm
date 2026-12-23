@@ -37,9 +37,12 @@ test.describe("Lab", () => {
     await page.goto("/lab/roast");
 
     await page.getByLabel("Usuário do Last.fm").fill(USERS.active);
+    await page.getByLabel("Período").selectOption("1month");
+    const request = page.waitForRequest("**/api/roast?**");
     await page.getByRole("button", { name: "Me zoa" }).click();
+    expect(new URL((await request).url()).searchParams.get("period")).toBe("1month");
 
-    const image = page.getByRole("img", { name: ROAST.roast });
+    const image = page.getByRole("img", { name: ROAST.closing });
     await expect(image).toBeVisible();
     expect(
       await image.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]),

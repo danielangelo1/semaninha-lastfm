@@ -71,3 +71,9 @@ export const FORGOTTEN_CONFIG = {
   PERIODS: ['3month', '6month', '12month'],
   DEFAULT_PERIOD: '6month',
 } as const;
+
+// --- Roast ---
+
+export const ROAST_CONFIG = {
+  DEFAULT_PERIOD: '12month',
+} as const;

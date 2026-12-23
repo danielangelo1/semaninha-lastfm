@@ -2,10 +2,12 @@ import { z } from "zod";
 
 /** What api/roast.ts answers */
 export const roastResponseSchema = z.object({
-  year: z.number(),
-  headline: z.string(),
-  roast: z.string(),
-  scrobbles: z.number(),
+  verdict: z.string(),
+  /** Jokes about one artist, track or album each */
+  burns: z.array(z.object({ target: z.string(), joke: z.string() })),
+  closing: z.string(),
+  /** 0 to 10 */
+  score: z.number(),
   /** Most played artists, for the photos */
   artists: z.array(z.string()),
 });

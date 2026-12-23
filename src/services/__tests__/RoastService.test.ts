@@ -3,7 +3,13 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { server } from "../../../tests/mocks/server";
 import { fetchRoast } from "../RoastService";
 
-const ANSWER = { year: 2026, headline: "Title", roast: "Text", scrobbles: 400, artists: ["A"] };
+const ANSWER = {
+  verdict: "Verdict",
+  burns: [{ target: "A", joke: "Joke" }],
+  closing: "Closing",
+  score: 2.3,
+  artists: ["A"],
+};
 
 describe("fetchRoast", () => {
   beforeAll(() => server.listen());
@@ -19,10 +25,10 @@ describe("fetchRoast", () => {
       }),
     );
 
-    const data = await fetchRoast({ username: "SomeOne", language: "es" });
+    const data = await fetchRoast({ username: "SomeOne", period: "7day", language: "es" });
 
-    expect(data).toEqual({ username: "SomeOne", ...ANSWER });
-    expect(Object.fromEntries(params)).toEqual({ user: "someone", lang: "es" });
+    expect(data).toEqual({ username: "SomeOne", period: "7day", ...ANSWER });
+    expect(Object.fromEntries(params)).toEqual({ user: "someone", period: "7day", lang: "es" });
   });
 
   it.each([
@@ -34,12 +40,12 @@ describe("fetchRoast", () => {
   ])("turns a %i into %s", async (status, key) => {
     server.use(http.get("/api/roast", () => HttpResponse.json({ error: "x" }, { status })));
 
-    await expect(fetchRoast({ username: "rj", language: "pt" })).rejects.toMatchObject({ key });
+    await expect(fetchRoast({ username: "rj", period: "7day", language: "pt" })).rejects.toMatchObject({ key });
   });
 
   it("rejects an answer in another shape", async () => {
     server.use(http.get("/api/roast", () => HttpResponse.html("<html></html>")));
 
-    await expect(fetchRoast({ username: "rj", language: "pt" })).rejects.toMatchObject({ key: "roastFailed" });
+    await expect(fetchRoast({ username: "rj", period: "7day", language: "pt" })).rejects.toMatchObject({ key: "roastFailed" });
   });
 });
