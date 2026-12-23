@@ -12,9 +12,10 @@ const allows = (directive: string, host: string) => {
     .split(" ");
   // "*.example.com" covers subdomains only, never example.com itself
   return sources.some((source) =>
-    source.startsWith("https://*.")
+    source === "https:" ||
+    (source.startsWith("https://*.")
       ? host.endsWith(source.slice("https://*".length))
-      : source === `https://${host}`,
+      : source === `https://${host}`),
   );
 };
 
@@ -26,9 +27,12 @@ describe("vercel.json", () => {
     ["connect-src", "stats.g.doubleclick.net"],
     ["connect-src", "ep1.adtrafficquality.google"],
     ["img-src", "www.google.com.br"],
-    ["script-src", "pagead2.googlesyndication.com"],
+    ["script-src", "www.ezojs.com"],
+    ["script-src", "cmp.gatekeeperconsent.com"],
+    ["script-src", "the.gatekeeperconsent.com"],
+    ["script-src", "ezoicanalytics.com"],
     ["frame-src", "googleads.g.doubleclick.net"],
-  ])("CSP %s lets Analytics and AdSense reach %s", (directive, host) => {
+  ])("CSP %s lets Analytics and Ezoic reach %s", (directive, host) => {
     expect(allows(directive, host)).toBe(true);
   });
 

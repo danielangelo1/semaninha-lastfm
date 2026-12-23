@@ -1,0 +1,9 @@
+.ad-slot {
+  width: 100%;
+  text-align: center;
+}
+
+/* No gap while there is no ad to show */
+.ad-slot:empty {
+  display: none;
+}

@@ -78,7 +78,7 @@
     "aiTitle": "Music roast",
     "aiText": "Only when you use the Lab's Roast, we send Anthropic, which runs the Claude AI, the artists, tracks and albums the given user played most in the chosen period, with play counts. The username is not sent. The generated text is cached for up to 24 hours.",
     "analyticsTitle": "Cookies and ads",
-    "analyticsText": "This site uses Google Analytics and Google AdSense, which may use cookies to collect browsing data and display ads. These services are operated by Google, follow Google's own privacy policy, and are not controlled by us.",
+    "analyticsText": "This site uses Google Analytics to measure usage and Ezoic to display ads. Ezoic and its advertising partners, which include Google, may use cookies and similar technologies to collect browsing data, show and measure ads and, where permitted, personalize them. These services follow their own privacy policies and are not controlled by us.",
     "contact": "For more information, contact us at:"
   },
   "wrapped": {

@@ -1,6 +1,8 @@
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { ArrowRight } from "@phosphor-icons/react";
+import AdSlot from "../AdSlot/AdSlot";
 import "./Article.css";
 
 interface ArticleSection {
@@ -40,18 +42,21 @@ const Article = ({ id, links = [] }: ArticleProps) => {
         <p>{content.intro}</p>
       </div>
 
-      {content.sections.map((section) => (
-        <section key={section.title} className="article-section">
-          <h2>{section.title}</h2>
-          {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          {section.items && (
-            <ul>
-              {section.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          )}
-        </section>
+      {content.sections.map((section, index) => (
+        <Fragment key={section.title}>
+          <section className="article-section">
+            <h2>{section.title}</h2>
+            {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {section.items && (
+              <ul>
+                {section.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+          {index === 0 && <AdSlot location="under_first_paragraph" />}
+        </Fragment>
       ))}
 
       {links.length > 0 && (
@@ -68,6 +73,8 @@ const Article = ({ id, links = [] }: ArticleProps) => {
           ))}
         </nav>
       )}
+
+      <AdSlot location="bottom_of_page" />
     </main>
   );
 };

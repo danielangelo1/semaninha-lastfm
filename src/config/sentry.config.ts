@@ -88,6 +88,9 @@ export function initSentry() {
       /^moz-extension:\/\//i,
       /^safari-(web-)?extension:\/\//i,
       /pagead2\.googlesyndication\.com/i,
+      /ezojs\.com/i,
+      /ezoicanalytics\.com/i,
+      /gatekeeperconsent\.com/i,
       /googletagmanager\.com/i,
     ],
   });
