@@ -10,6 +10,7 @@ export interface LabExperiment {
 }
 
 export const LAB_EXPERIMENTS: LabExperiment[] = [
+  { slug: 'roast', path: '/lab/roast', isNew: true },
   { slug: 'monthly', path: '/lab/monthly', isNew: true },
   { slug: 'forgotten', path: '/lab/forgotten', isNew: true },
   { slug: 'compatibility', path: '/lab/compatibility', isNew: true },

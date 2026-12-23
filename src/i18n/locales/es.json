@@ -44,7 +44,9 @@
     "insufficientData": "No tienes datos suficientes para generar la imagen :(, prueba con un tamaño más pequeño",
     "apiError": "Error en la solicitud",
     "userRequired": "El usuario es obligatorio",
-    "periodRequired": "El período es obligatorio"
+    "periodRequired": "El período es obligatorio",
+    "notEnoughScrobbles": "Escuchaste muy poco este año, todavía no hay de qué burlarse",
+    "roastFailed": "No pudimos escribir tu roast ahora, inténtalo de nuevo en un rato"
   },
   "errorBoundary": {
     "title": "¡Ups! Algo salió mal",
@@ -72,7 +74,9 @@
     "dataPeriod": "Período de tiempo",
     "dataSize": "Tamaño del collage",
     "dataDisplay": "Si se deben mostrar el nombre del álbum/artista y el número de reproducciones",
-    "noSharing": "Los datos del formulario (usuario, período, tamaño y preferencias de visualización) no se comparten con terceros más allá de la consulta a la API de Last.fm.",
+    "noSharing": "Los datos del formulario (usuario, período, tamaño y preferencias de visualización) no se comparten con terceros más allá de la consulta a la API de Last.fm y del Roast, descrito abajo.",
+    "aiTitle": "Roast musical (IA)",
+    "aiText": "Solo cuando usas el Roast del Lab, enviamos a Anthropic, que opera la IA Claude, los artistas, canciones y álbumes que el usuario indicado más escuchó en el año, con el número de reproducciones. El nombre de usuario no se envía. El texto generado se guarda en caché hasta 24 horas.",
     "analyticsTitle": "Cookies y anuncios",
     "analyticsText": "Este sitio utiliza Google Analytics y Google AdSense, que pueden usar cookies para recopilar datos de navegación y mostrar anuncios. Estos servicios son operados por Google, siguen la política de privacidad propia de Google y no están bajo nuestro control.",
     "contact": "Para más información, escríbenos al correo:"
@@ -136,6 +140,10 @@
     "download": "Descargar imagen",
     "canvasCta": "Haz el tuyo",
     "experiments": {
+      "roast": {
+        "title": "Roast musical",
+        "description": "Una IA lee lo que escuchaste este año y se burla de tu gusto sin piedad."
+      },
       "monthly": {
         "title": "Tu artista de cada mes",
         "description": "El artista que más escuchaste en cada uno de los últimos 12 meses, en un calendario."
@@ -239,6 +247,20 @@
       "title": "Artistas olvidados",
       "plays": "escuchas en total",
       "none": "Sigues escuchando a todos tus favoritos"
+    }
+  },
+  "roast": {
+    "eyebrow": "Roast musical",
+    "title": "Tu gusto musical, sin piedad",
+    "description": "Una IA lee todo lo que escuchaste este año y dice lo que tus amigos no se atreven.",
+    "submit": "Búrlate de mí",
+    "hint": "Es solo una broma. Lo que más escuchaste en el año se envía a la IA Claude, de Anthropic, sin tu nombre de usuario. El texto cambia una vez al día.",
+    "loading": "Juzgando tus elecciones…",
+    "success": "Tu roast está listo. Suerte.",
+    "altText": "Roast de {{user}}: {{headline}}. {{roast}}",
+    "canvas": {
+      "title": "Roast {{year}}",
+      "note": "Escrito por IA"
     }
   },
   "howToUse": {

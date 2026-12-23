@@ -83,6 +83,16 @@ const responses: Record<string, (user: string, limit: number) => unknown> = {
   "user.getrecenttracks": () => ({ recenttracks: { "@attr": { total: "2537" } } }),
 };
 
+/** What the mocked api/roast.ts writes */
+export const ROAST = {
+  year: 2026,
+  headline: "Viúva oficial do Artista 1, com firma reconhecida",
+  roast:
+    "Você ouviu Artista 1 899 vezes este ano, o que já deixou de ser gosto e virou endereço residencial. O resto da lista parece ter entrado só para o algoritmo não chamar a polícia. Música 1 no repeat não é trilha sonora, é pedido de ajuda com refrão. Mas quem ama assim um artista só merece respeito, e talvez um segundo álbum.",
+  scrobbles: 12345,
+  artists: ["Artista 1", "Artista 2", "Artista 3"],
+};
+
 export interface LastFmMock {
   /** Every Last.fm call the page made, for asserting on parameters */
   calls: URLSearchParams[];
@@ -122,6 +132,13 @@ export const mockLastFm = async (page: Page): Promise<LastFmMock> => {
       return route.fulfill({ status: 400, json: { error: 3, message: "Invalid method" } });
     }
     return route.fulfill({ json: build(user, Number(params.get("limit") ?? 50)) });
+  });
+
+  await page.route("**/api/roast?**", (route) => {
+    if (new URL(route.request().url()).searchParams.get("user") === USERS.missing) {
+      return route.fulfill({ status: 404, json: { error: "User not found" } });
+    }
+    return route.fulfill({ json: ROAST });
   });
 
   await page.route("**/api/spotify-token", (route) =>

@@ -4,7 +4,9 @@ export type ErrorKey =
   | "insufficientData"
   | "apiError"
   | "userRequired"
-  | "periodRequired";
+  | "periodRequired"
+  | "notEnoughScrobbles"
+  | "roastFailed";
 
 /**
  * An error the UI can explain to the user. The key picks the translated

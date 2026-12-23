@@ -44,7 +44,9 @@
     "insufficientData": "You don't have enough data to generate the image :(, try a smaller size",
     "apiError": "Request error",
     "userRequired": "Username is required",
-    "periodRequired": "Period is required"
+    "periodRequired": "Period is required",
+    "notEnoughScrobbles": "You haven't played enough this year to be roasted yet",
+    "roastFailed": "We couldn't write your roast right now, try again in a bit"
   },
   "errorBoundary": {
     "title": "Oops! Something went wrong",
@@ -72,7 +74,9 @@
     "dataPeriod": "Time period",
     "dataSize": "Collage size",
     "dataDisplay": "Whether album/artist name and play count should be displayed",
-    "noSharing": "Form data (username, period, size and display preferences) is not shared with third parties beyond querying the Last.fm API.",
+    "noSharing": "Form data (username, period, size and display preferences) is not shared with third parties beyond querying the Last.fm API and the Roast, described below.",
+    "aiTitle": "Music roast (AI)",
+    "aiText": "Only when you use the Lab's Roast, we send Anthropic, which runs the Claude AI, the artists, tracks and albums the given user played most this year, with play counts. The username is not sent. The generated text is cached for up to 24 hours.",
     "analyticsTitle": "Cookies and ads",
     "analyticsText": "This site uses Google Analytics and Google AdSense, which may use cookies to collect browsing data and display ads. These services are operated by Google, follow Google's own privacy policy, and are not controlled by us.",
     "contact": "For more information, contact us at:"
@@ -136,6 +140,10 @@
     "download": "Download image",
     "canvasCta": "Make yours",
     "experiments": {
+      "roast": {
+        "title": "Music roast",
+        "description": "An AI reads what you played this year and roasts your taste without mercy."
+      },
       "monthly": {
         "title": "Your artist of each month",
         "description": "The artist you played most in each of the last 12 months, as a calendar."
@@ -239,6 +247,20 @@
       "title": "Forgotten artists",
       "plays": "plays in total",
       "none": "You still listen to all your favourites"
+    }
+  },
+  "roast": {
+    "eyebrow": "Music roast",
+    "title": "Your music taste, no mercy",
+    "description": "An AI reads everything you played this year and says what your friends won't.",
+    "submit": "Roast me",
+    "hint": "It's all in good fun. Your most played music of the year is sent to Anthropic's Claude AI, without your username. The text changes once a day.",
+    "loading": "Judging your choices…",
+    "success": "Your roast is ready. Good luck.",
+    "altText": "Roast of {{user}}: {{headline}}. {{roast}}",
+    "canvas": {
+      "title": "Roast {{year}}",
+      "note": "Written by AI"
     }
   },
   "howToUse": {

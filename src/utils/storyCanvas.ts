@@ -33,6 +33,61 @@ export const truncateText = (ctx: Ctx, text: string, maxWidth: number): string =
   return `${truncated.trimEnd()}…`;
 };
 
+/** Breaks text into lines no wider than maxWidth; a single word that is too long is cut */
+export const wrapText = (ctx: Ctx, text: string, maxWidth: number): string[] => {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (ctx.measureText(candidate).width <= maxWidth) {
+      line = candidate;
+      continue;
+    }
+    if (line) lines.push(line);
+    line = truncateText(ctx, word, maxWidth);
+  }
+  if (line) lines.push(line);
+  return lines;
+};
+
+interface FitTextOptions {
+  maxWidth: number;
+  maxHeight: number;
+  /** Font sizes to try, largest first */
+  sizes: readonly number[];
+  /** As a multiple of the font size */
+  lineHeight: number;
+  applyFont: (size: number) => void;
+}
+
+/**
+ * Wraps text at the largest size that fits the box, leaving that font set. If
+ * even the smallest doesn't fit, the last line that does ends in an ellipsis.
+ */
+export const fitText = (
+  ctx: Ctx,
+  text: string,
+  { maxWidth, maxHeight, sizes, lineHeight, applyFont }: FitTextOptions,
+): { lines: string[]; size: number; lineHeight: number } => {
+  let lines: string[] = [];
+  let size = 0;
+  for (size of sizes) {
+    applyFont(size);
+    lines = wrapText(ctx, text, maxWidth);
+    if (lines.length * size * lineHeight <= maxHeight) {
+      return { lines, size, lineHeight: size * lineHeight };
+    }
+  }
+
+  const maxLines = Math.max(1, Math.floor(maxHeight / (size * lineHeight)));
+  const rest = lines.slice(maxLines - 1).join(' ');
+  return {
+    lines: [...lines.slice(0, maxLines - 1), truncateText(ctx, rest, maxWidth)],
+    size,
+    lineHeight: size * lineHeight,
+  };
+};
+
 export const setFont = (ctx: Ctx, weight: number, size: number, tracking = 0): void => {
   ctx.font = `${weight} ${size}px ${FONT}`;
   // Not supported everywhere; older browsers just draw without tracking
