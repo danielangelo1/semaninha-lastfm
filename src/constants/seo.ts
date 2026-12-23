@@ -160,6 +160,24 @@ export const PAGE_META: PageMeta[] = [
     },
   },
   {
+    path: '/lab/roast',
+    pt: {
+      title: 'Roast do seu gosto musical no Last.fm - Semaninha',
+      description:
+        'Receba uma nota, um veredito e piadas sem dó sobre o que você anda ouvindo no Last.fm, numa imagem pronta para compartilhar.',
+    },
+    en: {
+      title: 'Last.fm music taste roast - Semaninha',
+      description:
+        "Get a grade, a verdict and merciless jokes about what you've been playing on Last.fm, in an image ready to share.",
+    },
+    es: {
+      title: 'Roast de tu gusto musical en Last.fm - Semaninha',
+      description:
+        'Recibe una nota, un veredicto y chistes sin piedad sobre lo que andas escuchando en Last.fm, en una imagen lista para compartir.',
+    },
+  },
+  {
     path: '/what-is-a-scrobble',
     pt: {
       title: 'O que é um scrobble no Last.fm? - Semaninha',

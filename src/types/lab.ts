@@ -1,3 +1,6 @@
+import { z } from 'zod';
+import { Language } from '../i18n/languages';
+import { roastResponseSchema } from '../schemas/roastResponse.schema';
 import { CompatibilityResult, GroupCompatibility } from '../utils/compatibility';
 
 export interface LabUser {
@@ -91,5 +94,27 @@ export interface ForgottenCanvasLabels {
   subtitle: string;
   plays: string;
   none: string;
+  cta: string;
+}
+
+// --- Roast ---
+
+export interface RoastRequest {
+  username: string;
+  period: string;
+  /** The roast is written in this language */
+  language: Language;
+}
+
+export interface RoastData extends z.infer<typeof roastResponseSchema> {
+  username: string;
+  period: string;
+}
+
+export interface RoastCanvasLabels {
+  title: string;
+  /** Above the grade */
+  score: string;
+  period: string;
   cta: string;
 }

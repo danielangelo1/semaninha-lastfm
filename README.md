@@ -54,6 +54,8 @@ LASTFM_API_KEY=sua_api_key_do_lastfm
 # Para as fotos de artistas (api/spotify-token.ts)
 SPOTIFY_CLIENT_ID=seu_client_id_do_spotify
 SPOTIFY_CLIENT_SECRET=seu_client_secret_do_spotify
+# Para o Roast do Lab (api/roast.ts)
+ANTHROPIC_API_KEY=sua_api_key_da_anthropic
 ```
 
 Como essas variáveis só existem no lado do servidor, rodar `vite` sozinho não é suficiente — use a CLI da Vercel:

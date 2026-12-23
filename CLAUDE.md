@@ -25,6 +25,7 @@ O CI (`.github/workflows/ci.yml` e `test.yml`) roda lint, type-check, build, `te
 - `LASTFM_API_KEY` é **só de servidor** (sem prefixo `VITE_`), lida em `api/lastfm.ts`. O cliente chama `/api/lastfm` (mesma origem), então `npm run dev` sozinho não busca dados do Last.fm — use `vercel dev`.
 - Variáveis `VITE_*` são validadas com Zod em `src/config/env.ts`, lendo cada chave via `import.meta.env.CHAVE` explícito. **Não** passe o objeto `import.meta.env` inteiro: o Vite inlinaria toda var `VITE_` do `.env` no bundle.
 - `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` também são **só de servidor**: `api/spotify-token.ts` emite um token temporário (em cache na CDN por 30 min, descontados do `expires_in`) e o browser usa esse token para chamar a API do Spotify direto.
+- `ANTHROPIC_API_KEY` também é **só de servidor**: `api/roast.ts` (Roast do Lab) busca os mais ouvidos do período no Last.fm e pede o texto ao Claude Haiku. A busca fica no servidor de propósito: se o cliente mandasse os dados, qualquer um usaria a chave com o prompt que quisesse. A resposta fica 24h na CDN por usuário, período e idioma, e parâmetros desconhecidos são recusados para não furar esse cache.
 - Segredos só podem aparecer em `api/` ou `src/config/env.ts`; nunca hardcoded.
 
 ## Arquitetura
@@ -60,7 +61,7 @@ Features novas e experimentais ficam em `/lab/<slug>`, com página em `src/pages
 Peças compartilhadas — um experimento novo só escreve o formulário, a busca e o desenho:
 - `useLabExperiment` (`src/hooks/useLabExperiment.ts`): busca (mutation + toast de erro), desenha a imagem, e só anuncia sucesso/rola até ela quando a `<img>` carrega; redesenha ao trocar de idioma sem repetir toast. `useSavedUsername` pré-preenche com o usuário salvo pela home.
 - `LabHero` / `LabResult` / `LabPlaceholder` e `PeriodSelect` (`src/components/LabExperiment/`), com as classes `.exp-*` de `LabExperiment.css`.
-- Buscas em `src/services/LabService.ts`; cálculo puro (e testado) em `src/utils/compatibility.ts` e `src/utils/labData.ts`; tipos em `src/types/lab.ts`.
+- Buscas em `src/services/LabService.ts` (o Roast usa `RoastService.ts`, que chama `/api/roast`); cálculo puro (e testado) em `src/utils/compatibility.ts` e `src/utils/labData.ts`; tipos em `src/types/lab.ts`.
 - Imagens 4:5 (1080x1350, `LAB_CANVAS`) via `src/utils/labCanvas.ts` (moldura com "semaninha.net · Faça o seu", fotos redondas/quadradas com fallback de inicial), que se apoia em `src/utils/storyCanvas.ts` (também usado pelo Wrapped).
 
 Para adicionar um experimento: entrada em `LAB_EXPERIMENTS`, textos em `lab.experiments.<slug>` + namespace próprio nos três locales, a página, e os 4 registros de rota acima.

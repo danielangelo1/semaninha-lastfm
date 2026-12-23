@@ -26,6 +26,7 @@ export const PAGES = {
   "/lab/monthly": lazyPage(() => import("../pages/Lab/Monthly/Monthly")),
   "/lab/forgotten": lazyPage(() => import("../pages/Lab/Forgotten/Forgotten")),
   "/lab/group": lazyPage(() => import("../pages/Lab/Group/Group")),
+  "/lab/roast": lazyPage(() => import("../pages/Lab/Roast/Roast")),
   "/how-to-use": lazyPage(() => import("../pages/HowToUse/HowToUse")),
   "/support": lazyPage(() => import("../pages/Support/Support")),
   "/about": lazyPage(() => import("../pages/Articles/About")),

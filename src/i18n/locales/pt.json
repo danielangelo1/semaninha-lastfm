@@ -44,7 +44,9 @@
     "insufficientData": "Você não tem dados suficientes para gerar a imagem :(, tente diminuir o tamanho",
     "apiError": "Erro na requisição",
     "userRequired": "Usuário é obrigatório",
-    "periodRequired": "Período é obrigatório"
+    "periodRequired": "Período é obrigatório",
+    "notEnoughScrobbles": "Você ouviu pouca coisa nesse período, tente um maior",
+    "roastFailed": "Não deu pra escrever seu roast agora, tente de novo daqui a pouco"
   },
   "errorBoundary": {
     "title": "Oops! Algo deu errado",
@@ -72,7 +74,9 @@
     "dataPeriod": "Período de tempo",
     "dataSize": "Tamanho da colagem",
     "dataDisplay": "Se o nome do album/artista e a quantidade de plays devem ser exibidos",
-    "noSharing": "Os dados do formulário (usuário, período, tamanho e preferências de exibição) não são compartilhados com terceiros além da consulta à API do Last.fm.",
+    "noSharing": "Os dados do formulário (usuário, período, tamanho e preferências de exibição) não são compartilhados com terceiros além da consulta à API do Last.fm e do Roast, descrito abaixo.",
+    "aiTitle": "Roast musical",
+    "aiText": "Só quando você usa o Roast do Lab, enviamos à Anthropic, que opera a IA Claude, os artistas, músicas e álbuns que o usuário informado mais ouviu no período escolhido, com o número de plays. O nome de usuário não é enviado. O texto gerado fica em cache por até 24 horas.",
     "analyticsTitle": "Cookies e anúncios",
     "analyticsText": "Este site utiliza Google Analytics e Google AdSense, que podem usar cookies para coletar dados de navegação e exibir anúncios. Esses serviços são operados pelo Google, seguem a política de privacidade própria do Google e não são controlados por nós.",
     "contact": "Para mais informações, entre em contato pelo email:"
@@ -136,6 +140,10 @@
     "download": "Baixar imagem",
     "canvasCta": "Faça o seu",
     "experiments": {
+      "roast": {
+        "title": "Roast musical",
+        "description": "Uma nota, um veredito e três alfinetadas sobre o que você anda ouvindo."
+      },
       "monthly": {
         "title": "Seu artista de cada mês",
         "description": "O artista que você mais ouviu em cada um dos últimos 12 meses, num calendário."
@@ -239,6 +247,19 @@
       "title": "Artistas abandonados",
       "plays": "plays no total",
       "none": "Você continua ouvindo todos os seus favoritos"
+    }
+  },
+  "roast": {
+    "eyebrow": "Roast musical",
+    "title": "Seu gosto musical, sem dó",
+    "description": "Escolha um período e receba uma nota, um veredito e as verdades que seus amigos não têm coragem de falar.",
+    "submit": "Me zoa",
+    "loading": "Julgando suas escolhas…",
+    "success": "Seu roast está pronto. Boa sorte.",
+    "altText": "Nota {{score}} para o gosto de {{user}}. {{verdict}}. {{burns}} {{closing}}",
+    "canvas": {
+      "title": "Roast",
+      "score": "Nota"
     }
   },
   "howToUse": {

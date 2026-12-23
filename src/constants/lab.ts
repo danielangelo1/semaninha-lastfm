@@ -10,6 +10,7 @@ export interface LabExperiment {
 }
 
 export const LAB_EXPERIMENTS: LabExperiment[] = [
+  { slug: 'roast', path: '/lab/roast', isNew: true },
   { slug: 'monthly', path: '/lab/monthly', isNew: true },
   { slug: 'forgotten', path: '/lab/forgotten', isNew: true },
   { slug: 'compatibility', path: '/lab/compatibility', isNew: true },
@@ -69,4 +70,10 @@ export const FORGOTTEN_CONFIG = {
   // "Not played in the last ..." options; Last.fm period values
   PERIODS: ['3month', '6month', '12month'],
   DEFAULT_PERIOD: '6month',
+} as const;
+
+// --- Roast ---
+
+export const ROAST_CONFIG = {
+  DEFAULT_PERIOD: '12month',
 } as const;

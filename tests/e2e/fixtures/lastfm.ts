@@ -83,6 +83,19 @@ const responses: Record<string, (user: string, limit: number) => unknown> = {
   "user.getrecenttracks": () => ({ recenttracks: { "@attr": { total: "2537" } } }),
 };
 
+/** What the mocked api/roast.ts writes */
+export const ROAST = {
+  verdict: "Estagiário de loja de disco que nunca vendeu um disco",
+  burns: [
+    { target: "Artista 1", joke: "Você tem a camiseta, o pôster e nenhum amigo que aguente ouvir a história do show de novo." },
+    { target: "Música 2", joke: "Toca no seu carro com a janela aberta, no estacionamento do mercado, para absolutamente ninguém." },
+    { target: "Álbum 3", joke: "O disco que você cita no primeiro encontro e que explica por que nunca teve o segundo." },
+  ],
+  closing: "Sua biblioteca inteira tem cheiro de incenso e boleto atrasado.",
+  score: 2.3,
+  artists: ["Artista 1", "Artista 2", "Artista 3"],
+};
+
 export interface LastFmMock {
   /** Every Last.fm call the page made, for asserting on parameters */
   calls: URLSearchParams[];
@@ -122,6 +135,13 @@ export const mockLastFm = async (page: Page): Promise<LastFmMock> => {
       return route.fulfill({ status: 400, json: { error: 3, message: "Invalid method" } });
     }
     return route.fulfill({ json: build(user, Number(params.get("limit") ?? 50)) });
+  });
+
+  await page.route("**/api/roast?**", (route) => {
+    if (new URL(route.request().url()).searchParams.get("user") === USERS.missing) {
+      return route.fulfill({ status: 404, json: { error: "User not found" } });
+    }
+    return route.fulfill({ json: ROAST });
   });
 
   await page.route("**/api/spotify-token", (route) =>
