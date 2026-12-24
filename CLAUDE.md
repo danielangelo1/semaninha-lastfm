@@ -70,7 +70,9 @@ Para adicionar um experimento: entrada em `LAB_EXPERIMENTS`, textos em `lab.expe
 
 `sentry.config.ts` (só em produção), `chunkReload.ts` (recarrega uma vez em `vite:preloadError` após deploy), `webVitals.ts`, `queryClient.ts`, `polyfills.ts`.
 
-Analytics: Google Analytics (gtag em `index.html`) + Vercel Web Analytics (tag `/_vercel/insights/script.js` no `index.html`, same-origin; não adicionar o pacote `@vercel/analytics`, contaria em dobro). A CSP do `vercel.json` já quebrou o GA uma vez (jun–nov/2026, `connect-src` sem `*.google-analytics.com`) — ao mexer na CSP, confira no DevTools que os hits `g/collect` continuam saindo e que nada do AdSense aparece bloqueado. O AdSense só garante suporte a CSP com nonce (inviável em HTML estático): a lista de domínios pode precisar de novos itens com o tempo.
+Analytics: Google Analytics (gtag em `index.html`) + Vercel Web Analytics (tag `/_vercel/insights/script.js` no `index.html`, same-origin; não adicionar o pacote `@vercel/analytics`, contaria em dobro). A CSP do `vercel.json` já quebrou o GA uma vez (jun–nov/2026, `connect-src` sem `*.google-analytics.com`) — ao mexer na CSP, confira no DevTools que os hits `g/collect` continuam saindo.
+
+Anúncios: Ezoic, pelo `@ezoic/react-sdk`. O `EzoicProvider` fica em `LayoutDefault` e injeta os scripts (banner de consentimento primeiro); não os repita no `index.html`. Cada anúncio é um `<AdSlot location="…" />` (`src/components/AdSlot/`), posicionado por nome, sem ID do painel; não repita a mesma posição numa página. O Ezoic não publica a lista de domínios que usa, por isso a CSP libera qualquer origem `https:` em `script-src`, `img-src`, `connect-src` e `frame-src`. Anúncio não aparece em localhost: teste no site publicado com `?ez_js_debugger=1`.
 
 ## i18n
 

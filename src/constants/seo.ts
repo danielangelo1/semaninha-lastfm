@@ -254,17 +254,17 @@ export const PAGE_META: PageMeta[] = [
     pt: {
       title: 'Política de Privacidade - Semaninha',
       description:
-        'Como o semaninha usa os dados do Last.fm, além dos cookies do Google Analytics e do Google AdSense.',
+        'Como o semaninha usa os dados do Last.fm, além dos cookies do Google Analytics e dos anúncios da Ezoic.',
     },
     en: {
       title: 'Privacy Policy - Semaninha',
       description:
-        'How Semaninha uses Last.fm data, plus the cookies from Google Analytics and Google AdSense.',
+        'How Semaninha uses Last.fm data, plus the cookies from Google Analytics and Ezoic ads.',
     },
     es: {
       title: 'Política de Privacidad - Semaninha',
       description:
-        'Cómo usa Semaninha los datos de Last.fm, además de las cookies de Google Analytics y Google AdSense.',
+        'Cómo usa Semaninha los datos de Last.fm, además de las cookies de Google Analytics y los anuncios de Ezoic.',
     },
   },
 ];

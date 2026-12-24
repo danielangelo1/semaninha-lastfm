@@ -78,7 +78,7 @@
     "aiTitle": "Roast musical",
     "aiText": "Solo cuando usas el Roast del Lab, enviamos a Anthropic, que opera la IA Claude, los artistas, canciones y álbumes que el usuario indicado más escuchó en el período elegido, con el número de reproducciones. El nombre de usuario no se envía. El texto generado se guarda en caché hasta 24 horas.",
     "analyticsTitle": "Cookies y anuncios",
-    "analyticsText": "Este sitio utiliza Google Analytics y Google AdSense, que pueden usar cookies para recopilar datos de navegación y mostrar anuncios. Estos servicios son operados por Google, siguen la política de privacidad propia de Google y no están bajo nuestro control.",
+    "analyticsText": "Este sitio utiliza Google Analytics para medir el uso y Ezoic para mostrar anuncios. Ezoic y sus socios publicitarios, entre ellos Google, pueden usar cookies y tecnologías similares para recopilar datos de navegación, mostrar y medir anuncios y, cuando esté permitido, personalizarlos. Estos servicios siguen sus propias políticas de privacidad y no están bajo nuestro control.",
     "contact": "Para más información, escríbenos al correo:"
   },
   "wrapped": {
