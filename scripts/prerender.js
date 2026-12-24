@@ -30,6 +30,7 @@ const PAGE_SOURCES = {
   "/lab/forgotten": "src/pages/Lab/Forgotten/Forgotten.tsx",
   "/lab/group": "src/pages/Lab/Group/Group.tsx",
   "/lab/roast": "src/pages/Lab/Roast/Roast.tsx",
+  "/lab/rainbow": "src/pages/Lab/Rainbow/Rainbow.tsx",
   "/support": "src/pages/Support/Support.tsx",
   "/privacy": "src/pages/Privacy/Privacy.tsx",
   "/about": "src/pages/Articles/About.tsx",

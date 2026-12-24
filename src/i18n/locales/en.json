@@ -140,6 +140,10 @@
     "download": "Download image",
     "canvasCta": "Make yours",
     "experiments": {
+      "rainbow": {
+        "title": "Rainbow collage",
+        "description": "The covers of your most played albums, sorted by color."
+      },
       "roast": {
         "title": "Music roast",
         "description": "A grade, a verdict and three low blows about what you've been playing."
@@ -261,6 +265,32 @@
       "title": "Roast",
       "score": "Score"
     }
+  },
+  "rainbow": {
+    "eyebrow": "Rainbow collage",
+    "title": "Your albums in color order",
+    "description": "The covers of what you played most, sorted from black and white to red and on through every color.",
+    "columns": "Columns",
+    "rows": "Rows",
+    "sort": "Sort by",
+    "sorts": {
+      "color": "Color",
+      "brightness": "Brightness",
+      "playcount": "Plays"
+    },
+    "fill": "Fill direction",
+    "fills": {
+      "diagonal": "Diagonal",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "invert": "Invert order",
+    "showNames": "Show names",
+    "showPlays": "Show plays",
+    "hint": "Up to {{max}} per side. For a desktop wallpaper, try 16 columns by 9 rows.",
+    "loading": "Sorting covers by color…",
+    "success": "Your rainbow collage is ready!",
+    "altText": "Rainbow collage of {{user}}'s most played albums"
   },
   "howToUse": {
     "navLink": "How to use",

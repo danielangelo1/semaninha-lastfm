@@ -7,16 +7,23 @@ import { drawTileCaption, ensureCaptionFont } from "./tileCaption";
 /** Size of Last.fm's "extralarge" image, the one the API lists */
 const LASTFM_IMAGE_SIZE = 300;
 
+/** And of the next one down, enough for the tiles of a very big grid */
+const LASTFM_SMALL_IMAGE_SIZE = 174;
+
 /**
  * Last.fm's CDN serves each cover at other sizes too: tiles bigger than the
- * listed 300px image ask for the 600px one, so they aren't upscaled.
+ * listed 300px image ask for the 600px one, so they aren't upscaled, and small
+ * tiles ask for a lighter one.
  */
-export const getLastFmImageForTile = (url: string, tileSize: number): string =>
-  tileSize > LASTFM_IMAGE_SIZE ? url.replace("/i/u/300x300/", "/i/u/600x600/") : url;
+export const getLastFmImageForTile = (url: string, tileSize: number): string => {
+  if (tileSize > LASTFM_IMAGE_SIZE) return url.replace("/i/u/300x300/", "/i/u/600x600/");
+  if (tileSize <= LASTFM_SMALL_IMAGE_SIZE) return url.replace("/i/u/300x300/", "/i/u/174s/");
+  return url;
+};
 
 /** Caption lines for a tile, following the "show names" and "show plays" options */
 export const getCaptionLines = (
-  userInput: UserRequest,
+  userInput: Partial<UserRequest>,
   names: string[],
   playcount: string | number,
 ): string[] => [

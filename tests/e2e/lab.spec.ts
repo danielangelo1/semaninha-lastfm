@@ -58,4 +58,32 @@ test.describe("Lab", () => {
 
     await expect(page.getByText("Usuário não encontrado")).toBeVisible();
   });
+
+  test("gera a colagem arco-íris no tamanho escolhido", async ({ page }) => {
+    const { calls } = await mockLastFm(page);
+    await page.goto("/lab/rainbow");
+
+    await page.getByLabel("Usuário do Last.fm").fill(USERS.active);
+    await page.getByLabel("Colunas").fill("8");
+    await page.getByLabel("Linhas").fill("4");
+    await page.getByLabel("Exibir nomes").check();
+    await page.getByRole("button", { name: "Gerar" }).click();
+
+    const image = page.getByRole("img", { name: "Colagem arco-íris dos álbuns mais ouvidos de rj" });
+    await expect(image).toBeVisible();
+    expect(
+      await image.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]),
+    ).toEqual([3000, 1500]);
+    expect(calls[calls.length - 1].get("period")).toBe("overall");
+  });
+
+  test("avisa quando faltam álbuns para a colagem arco-íris", async ({ page }) => {
+    await mockLastFm(page);
+    await page.goto("/lab/rainbow");
+
+    await page.getByLabel("Usuário do Last.fm").fill(USERS.sparse);
+    await page.getByRole("button", { name: "Gerar" }).click();
+
+    await expect(page.getByText("Você não tem dados suficientes")).toBeVisible();
+  });
 });

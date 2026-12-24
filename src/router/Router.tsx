@@ -14,6 +14,7 @@ const Monthly = PAGES["/lab/monthly"];
 const Forgotten = PAGES["/lab/forgotten"];
 const Group = PAGES["/lab/group"];
 const Roast = PAGES["/lab/roast"];
+const Rainbow = PAGES["/lab/rainbow"];
 const HowToUse = PAGES["/how-to-use"];
 const Support = PAGES["/support"];
 const About = PAGES["/about"];
@@ -35,6 +36,7 @@ export const AppRoutes = () => {
           <Route path="/lab/forgotten" element={<Forgotten />} />
           <Route path="/lab/group" element={<Group />} />
           <Route path="/lab/roast" element={<Roast />} />
+          <Route path="/lab/rainbow" element={<Rainbow />} />
           <Route path="/how-to-use" element={<HowToUse />} />
           <Route path="/support" element={<Support />} />
           <Route path="/about" element={<About />} />
