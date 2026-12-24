@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { Language } from '../i18n/languages';
 import { roastResponseSchema } from '../schemas/roastResponse.schema';
+import { RAINBOW_CONFIG } from '../constants/lab';
 import { CompatibilityResult, GroupCompatibility } from '../utils/compatibility';
 
 export interface LabUser {
@@ -117,4 +118,35 @@ export interface RoastCanvasLabels {
   score: string;
   period: string;
   cta: string;
+}
+
+// --- Rainbow collage ---
+
+export type RainbowSort = (typeof RAINBOW_CONFIG.SORTS)[number];
+export type RainbowFill = (typeof RAINBOW_CONFIG.FILLS)[number];
+
+export interface RainbowRequest {
+  username: string;
+  period: string;
+  columns: number;
+  rows: number;
+  /** What the covers are ordered by */
+  sort: RainbowSort;
+  /** The direction the ordered covers fill the grid in */
+  fill: RainbowFill;
+  invert: boolean;
+  showNames: boolean;
+  showPlays: boolean;
+}
+
+export interface RainbowCover {
+  name: string;
+  artist: string;
+  playcount: string;
+  image: HTMLImageElement;
+}
+
+export interface RainbowData extends RainbowRequest {
+  /** One per tile, most played first */
+  covers: RainbowCover[];
 }

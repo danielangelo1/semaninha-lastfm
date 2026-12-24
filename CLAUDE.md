@@ -62,6 +62,7 @@ Peças compartilhadas — um experimento novo só escreve o formulário, a busca
 - `useLabExperiment` (`src/hooks/useLabExperiment.ts`): busca (mutation + toast de erro), desenha a imagem, e só anuncia sucesso/rola até ela quando a `<img>` carrega; redesenha ao trocar de idioma sem repetir toast. `useSavedUsername` pré-preenche com o usuário salvo pela home.
 - `LabHero` / `LabResult` / `LabPlaceholder` e `PeriodSelect` (`src/components/LabExperiment/`), com as classes `.exp-*` de `LabExperiment.css`.
 - Buscas em `src/services/LabService.ts` (o Roast usa `RoastService.ts`, que chama `/api/roast`); cálculo puro (e testado) em `src/utils/compatibility.ts` e `src/utils/labData.ts`; tipos em `src/types/lab.ts`.
+- O `rainbow` (colagem por cor) é a exceção ao formato 4:5: grade livre de até 20x20, em JPEG, com a cor dominante de cada capa, a ordenação e o preenchimento em `src/utils/rainbow.ts`.
 - Imagens 4:5 (1080x1350, `LAB_CANVAS`) via `src/utils/labCanvas.ts` (moldura com "semaninha.net · Faça o seu", fotos redondas/quadradas com fallback de inicial), que se apoia em `src/utils/storyCanvas.ts` (também usado pelo Wrapped).
 
 Para adicionar um experimento: entrada em `LAB_EXPERIMENTS`, textos em `lab.experiments.<slug>` + namespace próprio nos três locales, a página, e os 4 registros de rota acima.

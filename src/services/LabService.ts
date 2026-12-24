@@ -1,6 +1,7 @@
 // Data for the Lab experiments: the Last.fm calls each one needs, in parallel
 // and retried, handed to the pure helpers in utils/ for the math.
-import { COMPATIBILITY_CONFIG, FORGOTTEN_CONFIG, MONTHLY_CONFIG } from '../constants/lab';
+import { COMPATIBILITY_CONFIG, FORGOTTEN_CONFIG, MONTHLY_CONFIG, RAINBOW_CONFIG } from '../constants/lab';
+import { AppError } from '../helpers/errors.helper';
 import { withRetry } from '../helpers/retry.helper';
 import {
   CompatibilityData,
@@ -11,10 +12,16 @@ import {
   GroupRequest,
   MonthlyData,
   MonthlyRequest,
+  RainbowCover,
+  RainbowData,
+  RainbowRequest,
 } from '../types/lab';
+import { loadImage } from '../utils/canvasUtils';
 import { computeCompatibility, computeGroupCompatibility } from '../utils/compatibility';
 import { findForgottenArtists, getRecentMonthRanges } from '../utils/labData';
-import { getAvatarUrl, getUserTopArtists, getWeeklyArtistChart } from './LastFMService';
+import { getLastFmImageForTile } from '../utils/generateCanvas';
+import { getRainbowTileSize, hasCover } from '../utils/rainbow';
+import { getAvatarUrl, getUserTopAlbums, getUserTopArtists, getWeeklyArtistChart } from './LastFMService';
 
 const fetchTopArtists = async (username: string, period: string, limit: number) =>
   (await withRetry(() => getUserTopArtists(username, period, limit))).topartists.artist;
@@ -87,4 +94,46 @@ export const fetchForgottenArtists = async ({ username, period }: ForgottenReque
     period,
     artists: findForgottenArtists(allTime, recent, FORGOTTEN_CONFIG.COUNT),
   };
+};
+
+/** The user's most played albums that have a cover, as many as the grid has tiles */
+export const fetchRainbow = async (request: RainbowRequest): Promise<RainbowData> => {
+  const { username, period, columns, rows } = request;
+  const count = columns * rows;
+  const spares = Math.max(RAINBOW_CONFIG.MIN_SPARES, Math.ceil(count * RAINBOW_CONFIG.SPARE_RATIO));
+  const { topalbums } = await withRetry(() => getUserTopAlbums(username, period, count + spares));
+
+  const candidates = topalbums.album.flatMap(({ name, artist, playcount, image }) => {
+    const url = image[image.length - 1]?.['#text'];
+    return hasCover(url) ? [{ name, artist: artist.name, playcount, url }] : [];
+  });
+
+  const tileSize = getRainbowTileSize(columns, rows);
+  const loadCover = async ({
+    name,
+    artist,
+    playcount,
+    url,
+  }: (typeof candidates)[number]): Promise<RainbowCover | null> => {
+    try {
+      // Last.fm's CDN misses a resized cover now and then: fall back to the listed one
+      const image = await loadImage(getLastFmImageForTile(url, tileSize)).catch(() => loadImage(url));
+      return { name, artist, playcount, image };
+    } catch {
+      // The next album in the ranking takes its place
+      return null;
+    }
+  };
+
+  const covers: RainbowCover[] = [];
+  let next = 0;
+  while (covers.length < count) {
+    const batch = candidates.slice(next, next + count - covers.length);
+    if (!batch.length) throw new AppError('insufficientData');
+    next += batch.length;
+    const loaded = await Promise.all(batch.map(loadCover));
+    covers.push(...loaded.filter((cover) => cover !== null));
+  }
+
+  return { ...request, covers };
 };

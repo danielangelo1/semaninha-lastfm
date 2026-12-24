@@ -10,6 +10,7 @@ export interface LabExperiment {
 }
 
 export const LAB_EXPERIMENTS: LabExperiment[] = [
+  { slug: 'rainbow', path: '/lab/rainbow', isNew: true },
   { slug: 'roast', path: '/lab/roast', isNew: true },
   { slug: 'monthly', path: '/lab/monthly', isNew: true },
   { slug: 'forgotten', path: '/lab/forgotten', isNew: true },
@@ -17,7 +18,7 @@ export const LAB_EXPERIMENTS: LabExperiment[] = [
   { slug: 'group', path: '/lab/group', isNew: true },
 ];
 
-// Every Lab image is 4:5: it works in the Instagram feed, in stories and on X
+// Lab images are 4:5, except the rainbow collage: it works in the Instagram feed, in stories and on X
 export const LAB_CANVAS = {
   WIDTH: 1080,
   HEIGHT: 1350,
@@ -76,4 +77,23 @@ export const FORGOTTEN_CONFIG = {
 
 export const ROAST_CONFIG = {
   DEFAULT_PERIOD: '12month',
+} as const;
+
+// --- Rainbow collage ---
+
+export const RAINBOW_CONFIG = {
+  // Tiles per side
+  MIN_SIDE: 2,
+  MAX_SIDE: 20,
+  DEFAULT_SIDE: 10,
+  DEFAULT_PERIOD: 'overall',
+  SORTS: ['color', 'brightness', 'playcount'],
+  FILLS: ['diagonal', 'horizontal', 'vertical'],
+  // Longest side of the image. Safari on iPhones refuses canvases over 16 megapixels.
+  MAX_IMAGE_SIZE: 3000,
+  // Size of the largest cover Last.fm serves
+  MAX_TILE_SIZE: 600,
+  // Albums asked for beyond the grid, to replace the ones without a cover
+  SPARE_RATIO: 0.25,
+  MIN_SPARES: 10,
 } as const;

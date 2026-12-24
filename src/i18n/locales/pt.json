@@ -140,6 +140,10 @@
     "download": "Baixar imagem",
     "canvasCta": "Faça o seu",
     "experiments": {
+      "rainbow": {
+        "title": "Colagem arco-íris",
+        "description": "As capas dos seus álbuns mais ouvidos organizadas por cor."
+      },
       "roast": {
         "title": "Roast musical",
         "description": "Uma nota, um veredito e três alfinetadas sobre o que você anda ouvindo."
@@ -261,6 +265,32 @@
       "title": "Roast",
       "score": "Nota"
     }
+  },
+  "rainbow": {
+    "eyebrow": "Colagem arco-íris",
+    "title": "Seus álbuns em ordem de cor",
+    "description": "As capas do que você mais ouviu, organizadas do preto e branco ao vermelho, passando por todas as cores.",
+    "columns": "Colunas",
+    "rows": "Linhas",
+    "sort": "Ordenar por",
+    "sorts": {
+      "color": "Cor",
+      "brightness": "Brilho",
+      "playcount": "Plays"
+    },
+    "fill": "Preenchimento",
+    "fills": {
+      "diagonal": "Diagonal",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "invert": "Inverter ordem",
+    "showNames": "Exibir nomes",
+    "showPlays": "Exibir plays",
+    "hint": "Até {{max}} por lado. Para usar como papel de parede no computador, tente 16 colunas por 9 linhas.",
+    "loading": "Separando as capas por cor…",
+    "success": "Sua colagem arco-íris está pronta!",
+    "altText": "Colagem arco-íris dos álbuns mais ouvidos de {{user}}"
   },
   "howToUse": {
     "navLink": "Como usar",

@@ -12,6 +12,8 @@ interface UseLabExperimentOptions<TRequest, TData> {
   /** Draws the shareable image. Memoize it on the translation so the image follows the UI language. */
   draw: (data: TData) => Promise<HTMLCanvasElement>;
   successMessage: string;
+  /** PNG by default; JPEG suits images made of photos */
+  imageType?: 'image/png' | 'image/jpeg';
 }
 
 /**
@@ -22,6 +24,7 @@ export const useLabExperiment = <TRequest, TData>({
   fetcher,
   draw,
   successMessage,
+  imageType = 'image/png',
 }: UseLabExperimentOptions<TRequest, TData>) => {
   const { t } = useTranslation();
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -45,7 +48,7 @@ export const useLabExperiment = <TRequest, TData>({
     let current = true;
     draw(data)
       .then((canvas) => {
-        if (current) setImageUrl(canvas.toDataURL('image/png'));
+        if (current) setImageUrl(canvas.toDataURL(imageType));
       })
       .catch((error) => {
         console.error('Error drawing the Lab image:', error);
@@ -54,7 +57,7 @@ export const useLabExperiment = <TRequest, TData>({
     return () => {
       current = false;
     };
-  }, [data, draw, t]);
+  }, [data, draw, imageType, t]);
 
   const { mutateAsync } = mutation;
   const run = useCallback(

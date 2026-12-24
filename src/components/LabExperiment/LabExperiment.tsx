@@ -28,9 +28,11 @@ interface LabResultProps {
   fileName: string;
   /** Called with the result container once the image is actually on screen */
   onImageLoad: (container: HTMLDivElement | null) => void;
+  /** Fills the column, for images with small details */
+  wide?: boolean;
 }
 
-export const LabResult = ({ imageUrl, alt, fileName, onImageLoad }: LabResultProps) => {
+export const LabResult = ({ imageUrl, alt, fileName, onImageLoad, wide }: LabResultProps) => {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -43,7 +45,7 @@ export const LabResult = ({ imageUrl, alt, fileName, onImageLoad }: LabResultPro
 
   return (
     <div className="exp-result" ref={containerRef}>
-      <figure className="exp-figure">
+      <figure className={wide ? "exp-figure exp-wide" : "exp-figure"}>
         <img src={imageUrl} alt={alt} onLoad={() => onImageLoad(containerRef.current)} />
       </figure>
       <button type="button" className="exp-download" onClick={download}>
@@ -54,9 +56,9 @@ export const LabResult = ({ imageUrl, alt, fileName, onImageLoad }: LabResultPro
   );
 };
 
-/** Same footprint as the 4:5 image, so the page doesn't jump when it arrives */
-export const LabPlaceholder = ({ children }: { children: ReactNode }) => (
-  <div className="exp-placeholder" role="status">
+/** Same footprint as the 4:5 image (or a square, when wide), so the page doesn't jump when it arrives */
+export const LabPlaceholder = ({ children, wide }: { children: ReactNode; wide?: boolean }) => (
+  <div className={wide ? "exp-placeholder exp-wide" : "exp-placeholder"} role="status">
     <span>{children}</span>
   </div>
 );

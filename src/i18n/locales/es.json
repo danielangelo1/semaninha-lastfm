@@ -140,6 +140,10 @@
     "download": "Descargar imagen",
     "canvasCta": "Haz el tuyo",
     "experiments": {
+      "rainbow": {
+        "title": "Collage arcoíris",
+        "description": "Las portadas de tus álbumes más escuchados, ordenadas por color."
+      },
       "roast": {
         "title": "Roast musical",
         "description": "Una nota, un veredicto y tres golpes bajos sobre lo que andas escuchando."
@@ -261,6 +265,32 @@
       "title": "Roast",
       "score": "Nota"
     }
+  },
+  "rainbow": {
+    "eyebrow": "Collage arcoíris",
+    "title": "Tus álbumes en orden de color",
+    "description": "Las portadas de lo que más escuchaste, ordenadas del blanco y negro al rojo y por todos los colores.",
+    "columns": "Columnas",
+    "rows": "Filas",
+    "sort": "Ordenar por",
+    "sorts": {
+      "color": "Color",
+      "brightness": "Brillo",
+      "playcount": "Plays"
+    },
+    "fill": "Relleno",
+    "fills": {
+      "diagonal": "Diagonal",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "invert": "Invertir orden",
+    "showNames": "Mostrar nombres",
+    "showPlays": "Mostrar plays",
+    "hint": "Hasta {{max}} por lado. Para un fondo de pantalla de computadora, prueba 16 columnas por 9 filas.",
+    "loading": "Ordenando las portadas por color…",
+    "success": "¡Tu collage arcoíris está listo!",
+    "altText": "Collage arcoíris de los álbumes más escuchados de {{user}}"
   },
   "howToUse": {
     "navLink": "Cómo usar",

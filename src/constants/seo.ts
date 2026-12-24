@@ -178,6 +178,24 @@ export const PAGE_META: PageMeta[] = [
     },
   },
   {
+    path: '/lab/rainbow',
+    pt: {
+      title: 'Colagem arco-íris dos seus álbuns no Last.fm - Semaninha',
+      description:
+        'Gere uma colagem com as capas dos álbuns que você mais ouve no Last.fm organizadas por cor, de até 20x20, pronta para baixar.',
+    },
+    en: {
+      title: 'Last.fm rainbow collage, sorted by color - Semaninha',
+      description:
+        'Create a collage of your most played Last.fm albums with the covers sorted by color, up to 20x20, ready to download.',
+    },
+    es: {
+      title: 'Collage arcoíris de tus álbumes en Last.fm - Semaninha',
+      description:
+        'Crea un collage con las portadas de los álbumes que más escuchas en Last.fm ordenadas por color, de hasta 20x20, listo para descargar.',
+    },
+  },
+  {
     path: '/what-is-a-scrobble',
     pt: {
       title: 'O que é um scrobble no Last.fm? - Semaninha',

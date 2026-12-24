@@ -105,6 +105,17 @@ export const getUserTopArtists = (
     artistApiResponseSchema,
   );
 
+/** A user's top albums for a period, with an explicit count (not a grid size) */
+export const getUserTopAlbums = (
+  username: string,
+  period: string,
+  limit: number,
+): Promise<AlbumApiResponse> =>
+  requestLastFm(
+    ServicesHelper.buildLastFmUrl(ENDPOINTS.TOP_ALBUMS, username, period, limit),
+    albumApiResponseSchema,
+  );
+
 /** Largest profile picture, or null when the user has none or the call fails */
 export const getAvatarUrl = async (username: string): Promise<string | null> => {
   try {

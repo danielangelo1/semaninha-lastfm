@@ -227,6 +227,40 @@
   color: #6b6b6b;
 }
 
+/* Full column instead of the 4:5 card */
+.exp-figure.exp-wide,
+.exp-placeholder.exp-wide {
+  max-width: none;
+}
+
+.exp-placeholder.exp-wide {
+  aspect-ratio: 1;
+}
+
+.exp-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  padding-left: 0.25rem;
+}
+
+.exp-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.exp-form .exp-checks input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #c3000d;
+  cursor: pointer;
+}
+
 @keyframes expShimmer {
   from {
     background-position: 100% 0;
